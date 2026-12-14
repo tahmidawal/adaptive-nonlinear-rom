@@ -12,7 +12,6 @@ from matplotlib.collections import PatchCollection
 from matplotlib.patches import Rectangle
 
 ROOT = Path(__file__).resolve().parent.parent              # the repository (results/ and refs/ next to report/)
-if not (ROOT/'results/adaptive').is_dir(): ROOT = Path('/home/tahmid/Dev/learned-patch-tree')
 RUNS = ROOT/'results/adaptive'; REFS = Path(os.environ.get('LPT_REFS', ROOT/'refs'))/'burgers2d'
 OUT = Path(__file__).parent/'figures'; OUT.mkdir(exist_ok=True)
 plt.rcParams.update({'font.size': 8, 'pdf.fonttype': 42})

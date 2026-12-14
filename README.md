@@ -29,13 +29,16 @@ Worst relative L2 error over the output times on three held-out cases with sharp
 | CROM-style NM-ROM | 64 | 2.8% | 2.6% | 2.6% | no | 49 |
 | CROM-style NM-ROM | 128 | 3.7% | 3.0% | 5.3% | no | 99 |
 | POD + LSPG (linear) | 4,096 | 0.17% | 0.69% | 0.20% | yes | 128 |
-| **This code, tol 0.05** | 677-769 | **0.72%** | **0.73%** | **0.74%** | **yes** | 1.9-3.5 |
-| **This code, tol 0.02** | 785-1,063 | **0.52%** | **0.53%** | **0.54%** | **yes** | 5.1-10.0 |
+| **This code, tol 0.05** | 677-769 | **0.72%** | **0.73%** | **0.74%** | **yes** | 2.6 |
+| **This code, tol 0.02** | 785-1,063 | **0.52%** | **0.53%** | **0.54%** | **yes** | 6.8 |
 
-- The baselines ran on an NVIDIA A100; this code ran on a workstation with an NVIDIA GB10 GPU. Times are warm
-  (compilation excluded).
-- **Not a win yet:** the adaptive-mesh code Basilisk reaches 1% on these cases with 3,514-8,186 cells in 0.6-1.5 s on
-  one CPU core. This code needs 5-11 times fewer unknowns but is 2-3 times slower.
+- Seconds are warm solve times (compilation excluded) averaged over the three cases, for every method.
+- Both rows of this code use the same deepest level (5), so only the tolerance changes between them. The number of
+  unknowns changes with the case, so its range is given.
+- The baselines ran on an NVIDIA A100; this code ran on a workstation with an NVIDIA GB10 GPU.
+- **Not a win yet:** the adaptive-mesh code Basilisk reaches 1% on these cases with 3,514-8,186 cells in 1.1 s on
+  average on one CPU core of the same workstation. This code needs 5-11 times fewer unknowns but takes 2.6 s on
+  average: 2-3 times slower.
 
 ---
 
@@ -56,7 +59,7 @@ Worst relative L2 error over the output times on three held-out cases with sharp
 | `scripts/reproduce_report.sh` | reruns everything behind the report's tables and figures |
 | `weights/model_k8.pkl` | the trained decoder behind every number (training log: `weights/train_k8.json`) |
 | `results/` | the saved numbers the report was built from |
-| `report/` | LaTeX source and PDF of the report; `assemble.py` fills its tables from `results/` |
+| `report/` | LaTeX source and PDF of the report; `table_numbers.py` prints the numbers of its tables from `results/` |
 | `baselines/` | code of the baselines, for the record (see `baselines/README.md`) |
 | `tests/` | unit tests |
 
@@ -88,7 +91,7 @@ Errors are measured against a spectral reference. Make it with the included solv
 
 ```bash
 # adaptive tree, decoder leaves only: four held-out cases (about 3 minutes, mostly one-off compilation)
-.venv/bin/python -m adaptive.decoder_only --cases devA,devB,devC,devD --tol 0.05 --lmax 4
+.venv/bin/python -m adaptive.decoder_only --cases devA,devB,devC,devD --tol 0.05 --lmax 5
 
 # tighter tolerance, deeper tree; also save the solution and the tree
 .venv/bin/python -m adaptive.decoder_only --cases devC --tol 0.02 --lmax 5 --fields 1
@@ -113,12 +116,14 @@ devD_two_pulses  worst error 0.74%   unknowns 693   leaves up to 79   steps 139 
 ## Reproduce the report
 
 ```bash
-bash scripts/reproduce_report.sh          # about 45 minutes on one GPU; writes results/, report/figures/, report/main.tex
+bash scripts/reproduce_report.sh          # about 45 minutes on one GPU; writes results/ and report/figures/
+.venv/bin/python report/table_numbers.py  # prints the numbers of the report's tables from results/
 cd report && latexmk -pdf main.tex
 ```
 
-The script runs the adaptive and uniform trees, the checks, and then rebuilds the figures and the tables from
-the saved numbers. Timings depend on the machine; errors do not.
+The script runs the adaptive and uniform trees and the checks, rebuilds the figures, and prints the table numbers.
+`report/main.tex` is written by hand; `table_numbers.py` is the check that its tables match the saved results.
+Timings depend on the machine; errors do not.
 
 ## Tests
 

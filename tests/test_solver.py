@@ -85,8 +85,7 @@ def test_total_integral_nearly_conserved(setup):
     assert abs(after - before) < 1e-3 * abs(before)
 
 
-RESEARCH = os.environ.get('LPT_RESEARCH', '/home/tahmid/Dev/Tunable-NM-ROM-Claude/worktrees/2026-11-18-burgers-tree-embeddings/'
-                                          'experiments/burgers-tree-embeddings/nonlinear')
+RESEARCH = os.environ.get('LPT_RESEARCH', '')        # folder of the research code this package was copied from (optional)
 
 
 @pytest.mark.skipif(not os.path.exists(f'{RESEARCH}/dsolve.py'), reason='research code not on this machine')

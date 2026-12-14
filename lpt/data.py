@@ -25,8 +25,7 @@ from .cases import synth
 from .model import TRAINED_LEVELS
 from .tree import cut
 
-TRAIN_ROOT = os.environ.get('LPT_TRAIN', '/home/tahmid/Dev/Tunable-NM-ROM-Claude/worktrees/2026-11-18-burgers-tree-embeddings/'
-                                         'experiments/burgers-tree-embeddings/results')
+TRAIN_ROOT = os.environ.get('LPT_TRAIN', 'train_data')        # folder with the solved training cases (not in the repository)
 BUDGET = {3: 120000, 4: 200000, 5: 300000, 6: 400000}
 
 

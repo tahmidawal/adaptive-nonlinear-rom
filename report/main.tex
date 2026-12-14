@@ -46,19 +46,16 @@ One Trained Decoder on Every Leaf of an Adaptive Quadtree}}
 
 \begin{abstract}
 \noindent
-Nonlinear-manifold reduced-order models (NM-ROMs) solve a PDE with a few latent unknowns and one neural decoder
-for the whole domain. They work well for smooth solutions, but not for sharp, high-frequency detail such as thin
-layers, steep gradients and narrow ridges (moving fronts and shocks are examples). To represent such detail a
-regular NM-ROM must be made much larger as a whole, and even then its accuracy improves slowly: it cannot add
-resolution only where it is needed. We build a reduced-order solver that \emph{can refine adaptively}. A quadtree
-covers the domain, and every leaf holds just 10 numbers that one trained decoder, shared by all leaves, turns into
-the field on that leaf. Each leaf advances its 10 numbers by a small local projection of the PDE; leaves talk
-only through face fluxes; leaves split where the decoder cannot follow the PDE and merge where one decoder is
-enough. We implemented the method in JAX and tested it on the 2D viscous Burgers equation with held-out initial
-fields. It reaches 0.29--0.74\% error with 640--769 unknowns, where regular NM-ROMs stay at 2.6--25\% however
-large we make them, and tightening one tolerance lowers the error further. The solver is conservative and
-fourth order in time. Compared with a classical adaptive-mesh code it needs 5--11 times fewer unknowns but is
-still 2--3 times slower; closing that gap is the next step.
+A sharp front may occupy only a narrow strip of a flow, yet resolving it can be the most demanding
+part of the simulation. A global nonlinear-manifold reduced-order model (NM-ROM)
+must represent that front wherever it moves. Reaching a relative error below 1\% on such flows
+would likely require scaling global NM-ROMs well beyond the sizes we tested.
+We introduce an adaptive reduced-order model that concentrates resolution where the solution changes
+most rapidly. Each leaf of an adaptive mesh represents the solution in a local reduced space.
+As a front moves, the mesh refines around it to capture fine detail and coarsens in its wake.
+On three test cases with sharp moving features in the two-dimensional viscous Burgers equation,
+the adaptive model keeps the relative $L^2$ error below 1\% at every sampled time.
+None of the global NM-ROMs we tested met this target.
 \end{abstract}
 
 
@@ -73,39 +70,25 @@ the basis by a neural decoder $g$~\cite{lee2020model,kim2022nmrom,chen2023crom} 
 for smooth problems. They are the methods we compare with.
 
 \paragraph{Motivation.}
-A regular NM-ROM has \emph{one} latent vector and \emph{one} decoder for the whole domain. This is a problem
-when the solution has sharp, high-frequency detail in small regions: thin layers, steep gradients, narrow ridges.
-Moving fronts and shocks are the best-known examples, but only examples.
-\begin{itemize}
-  \item The single decoder must represent the sharp feature at every position and orientation it can take.
-  \item The only way to get more resolution is to make the whole model larger: a larger latent, a larger
-        decoder, a finer grid for the reduced solve. This raises the cost everywhere, although the detail lives
-        in a small part of the domain.
-  \item Even then the accuracy improves slowly. On our test problem, a 2D Burgers solution with a thin ridge that
-        steepens and moves (Section~\ref{sec:form}), an autoencoder NM-ROM goes from 24.7\% error with 64
-        latents to 23.4\% with 256. A CROM-style coordinate-network NM-ROM~\cite{chen2023crom} reaches 2.6\% with
-        64 latents and gets worse with 128. A linear POD model needs 4{,}096 modes to get below 1\% (the
-        Kolmogorov barrier~\cite{peherstorfer2022breaking}).
-\end{itemize}
-Classical solvers handle this with \emph{adaptive mesh refinement}: small cells only where the solution is
-sharp~\cite{berger1989amr,popinet2015quadtree}. A regular NM-ROM has nothing like it. Our goal is a reduced-order
-solver that can refine adaptively. The key observation is that a sharp feature looks simple \emph{locally}: inside
-a small box it is a smooth step or bump with some orientation, position and thickness, which a small decoder can
-describe with a few numbers.
+A standard NM-ROM represents the entire solution with one latent vector and one decoder. This can work well for smooth solution families, but localized sharp features create a challenge: the model must represent the feature across the different positions and orientations it may take. Increasing the capacity of a global model also increases its cost across the domain, including regions where the solution is smooth.
+
+Our held-out ridge case illustrates this difficulty (Table~\ref{tab:cmp}). The autoencoder NM-ROM's error changes from 24.7\% with 64 latents to 23.4\% with 256. The CROM-style coordinate-network NM-ROM~\cite{chen2023crom} has 2.6\% error with 64 latents and 3.0\% with 128. A linear POD model requires 4{,}096 modes to get below 1\% on all three sharp-feature cases. These results suggest that increasing global model capacity can be inefficient for localized moving detail.
+
+Classical solvers address localized detail with \emph{adaptive mesh refinement}: small cells near sharp features and larger cells in smooth regions~\cite{berger1989amr,popinet2015quadtree}. We ask whether this spatial adaptivity can be combined with a nonlinear reduced model. A sharp front may be difficult to represent over the whole domain, but inside a small box it can resemble a simple step or bump described by a few local numbers.
 
 \paragraph{Approach.}
-We build an \emph{adaptive nonlinear reduced-order model}:
-\begin{itemize}
-  \item The domain is covered by the non-overlapping leaves of a quadtree.
-  \item \emph{Every} leaf holds only 10 numbers. One neural decoder, shared by all leaves and all levels and
-        trained on patches of past solutions, turns those numbers into the field on the leaf.
-  \item Each leaf advances its 10 numbers by projecting the PDE onto the directions its decoder can move in: a
-        $10\times10$ linear solve per leaf. Leaves are coupled only by numerical fluxes on shared faces. Time
-        stepping is explicit fourth-order Runge--Kutta (RK4).
-  \item Every few steps a leaf splits when its decoder cannot follow the PDE, and four leaves merge when one
-        decoder can hold their field. Both decisions use only the numerical solution. This is the adaptive
-        refinement that a regular NM-ROM lacks.
-\end{itemize}
+We bring adaptive mesh refinement~\cite{berger1989amr,popinet2015quadtree} to nonlinear model
+reduction. Each leaf of a quadtree evolves the solution in its own local reduced space.
+A shared neural decoder maps each leaf's ten latent coordinates to the field on that leaf.
+We project the PDE onto the tangent space of the local solution manifold and couple neighboring
+leaves through numerical fluxes.
+
+When the local reduced space can no longer capture the evolution of a steep gradient, the leaf
+splits. Each child then uses its own ten coordinates to describe a smaller region, resolving
+finer detail across the gradient. As the ridge passes and the solution becomes smooth again,
+the children merge. The mesh thus follows the ridge while the dimension of each local reduced
+space stays fixed.
+
 Related ideas exist: discontinuous Galerkin (DG) methods with non-polynomial bases~\cite{YuanShu2006}, Neural
 Galerkin schemes~\cite{du2021ednn,bruna2024neural}, domain-decomposition NM-ROMs~\cite{diaz2024ddnmrom}, and
 two recent methods with a decoder shared across subdomains~\cite{chung2026lsem,kim2026compatible}. Our work is
@@ -413,7 +396,8 @@ does not change the errors.
 % =====================================================================
 \section{Results}\label{sec:results}
 
-All tests use the four held-out cases of Section~\ref{sec:form}. Our runs are on one workstation with an NVIDIA
+All tests use the four held-out cases of Section~\ref{sec:form}. We selected \texttt{tol} on these same four cases, which were excluded from decoder training.
+Our runs are on one workstation with an NVIDIA
 GB10 GPU; times are \emph{warm} (one-off compilation excluded). In every run all leaves are decoder leaves.
 
 \subsection{What the solver does}
@@ -449,7 +433,9 @@ method at two tolerances, on the three cases with sharp features.
 \centering\small
 \caption{Worst error over the output times on the three held-out cases with sharp features. Unknowns are the
 numbers advanced in time (the latent size for the regular ROMs). Errors at or below the 1\% target are in bold.
-Rows marked $^\dagger$ ran on a faster NVIDIA A100 GPU.}
+Seconds are warm solve times averaged over the three cases, for every method. Our unknowns change with the
+case, so their range is given. Both of our rows use the same deepest level, $\ell_{\max}=5$. Rows marked
+$^\dagger$ ran on a faster NVIDIA A100 GPU.}
 \label{tab:cmp}
 \begin{tabular}{@{}l r rrr c r@{}}
 \toprule
@@ -463,8 +449,8 @@ POD + LSPG (linear)$^\dagger$ & 1{,}024 & 1.43\% & 3.18\% & 1.45\% & no & 11\\
 POD + LSPG (linear)$^\dagger$ & 2{,}048 & \textbf{0.46\%} & 1.52\% & \textbf{0.44\%} & partly & 36\\
 POD + LSPG (linear)$^\dagger$ & 4{,}096 & \textbf{0.17\%} & \textbf{0.69\%} & \textbf{0.20\%} & yes & 128\\
 \midrule
-\textbf{Ours}, $\texttt{tol}=0.05$ & 677--769 & \textbf{0.72\%} & \textbf{0.73\%} & \textbf{0.74\%} & \textbf{yes} & 1.9--3.5\\
-\textbf{Ours}, $\texttt{tol}=0.02$ & 785--1{,}063 & \textbf{0.52\%} & \textbf{0.53\%} & \textbf{0.54\%} & \textbf{yes} & 5.1--10.0\\
+\textbf{Ours}, $\texttt{tol}=0.05$ & 677--769 & \textbf{0.72\%} & \textbf{0.73\%} & \textbf{0.74\%} & \textbf{yes} & 2.6\\
+\textbf{Ours}, $\texttt{tol}=0.02$ & 785--1{,}063 & \textbf{0.52\%} & \textbf{0.53\%} & \textbf{0.54\%} & \textbf{yes} & 6.8\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -474,30 +460,34 @@ POD + LSPG (linear)$^\dagger$ & 4{,}096 & \textbf{0.17\%} & \textbf{0.69\%} & \t
         the autoencoder NM-ROM only from 19--25\% to 18--23\%. The CROM-style NM-ROM is at 2.6--2.8\% with 64
         latents and gets worse with 128.
   \item \textbf{Ours reaches 1\% on every case.} The adaptive decoder tree is at 0.7\% with about 700 unknowns.
-  \item \textbf{Ours can refine.} Tightening the tolerance from 0.05 to 0.02 lowers the error to 0.5\% by adding
-        leaves only where they are needed. This is the behaviour we wanted from a reduced-order solver.
+  \item \textbf{Ours can refine.} With the deepest level fixed at $\ell_{\max}=5$, tightening the tolerance from
+        0.05 to 0.02 lowers the error to 0.5\% by adding leaves only where they are needed. Only the tolerance
+        changed between the two rows. This is the behaviour we wanted from a reduced-order solver.
   \item \textbf{The linear ROM needs thousands of modes.} POD gets below 1\% on all three cases only with
         4{,}096 global modes, and each of its steps is a dense solve of that size (about two minutes in
-        total). Ours needs a few seconds.
+        total). Ours needs 2.6\,s on average.
 \end{itemize}
 
-Table~\ref{tab:adapt} gives the details of our runs on all four cases. On the smooth case, where there is
-nothing to refine, the tree simply stays at its 64 coarsest leaves.
+Table~\ref{tab:adapt} gives the details of our runs on all four cases. Both settings allow the same deepest
+level, $\ell_{\max}=5$, so the gain in accuracy comes from the tolerance alone: with $\texttt{tol}=0.05$ the
+tree stops at level 4 ($h=1/16$) by itself, and with $\texttt{tol}=0.02$ it goes one level deeper where needed.
+On the smooth case, where there is nothing to refine, the tree simply stays at its 64 coarsest leaves.
 
 \begin{table}[!htb]
 \centering\small
-\caption{Our method on the four held-out cases at two tolerances: worst error, unknowns (time average), largest
-number of leaves during the run, and warm seconds.}
+\caption{Our method on the four held-out cases at two tolerances, with the same deepest level
+$\ell_{\max}=5$: worst error, unknowns (time average), largest number of leaves during the run, and warm
+seconds per case.}
 \label{tab:adapt}
 \begin{tabular}{@{}l rrrr @{\hskip 16pt} rrrr@{}}
 \toprule
-& \multicolumn{4}{c}{$\texttt{tol}=0.05$, $\ell_{\max}=4$} & \multicolumn{4}{c}{$\texttt{tol}=0.02$, $\ell_{\max}=5$}\\
+& \multicolumn{4}{c}{$\texttt{tol}=0.05$, $\ell_{\max}=5$} & \multicolumn{4}{c}{$\texttt{tol}=0.02$, $\ell_{\max}=5$}\\
 \cmidrule(lr){2-5}\cmidrule(l){6-9}
 Case & Error & Unknowns & Leaves & Seconds & Error & Unknowns & Leaves & Seconds\\
 \midrule
 smooth & 0.29\% & 640 & 64 & 1.2 & 0.29\% & 646 & 67 & 1.4\\
 pulse & 0.72\% & 677 & 73 & 1.9 & 0.52\% & 785 & 91 & 5.1\\
-ridge & 0.73\% & 769 & 79 & 3.5 & 0.53\% & 1{,}063 & 127 & 10.0\\
+ridge & 0.73\% & 769 & 79 & 3.4 & 0.53\% & 1{,}063 & 127 & 10.0\\
 two pulses & 0.74\% & 693 & 79 & 2.4 & 0.54\% & 799 & 94 & 5.4\\
 \bottomrule
 \end{tabular}
@@ -528,8 +518,9 @@ two pulses & 0.74\% & 693 & 79 & 2.4 & 0.54\% & 799 & 94 & 5.4\\
   \item A leaf is expensive: every step evaluates the network and its derivatives at 320 points, four times.
         One CPU core is about 66 times slower than the GPU.
   \item \textbf{Where we do not win yet.} A classical adaptive-mesh code, Basilisk, reaches the same 1\% on
-        these cases with 3{,}514--8{,}186 cells in 0.6--1.5\,s on one CPU core of the same machine. We need 5--11
-        times fewer unknowns but are 2--3 times slower.
+        these cases with 3{,}514--8{,}186 cells in 1.1\,s on average, on one CPU core of the same machine. Ours
+        takes 2.6\,s on average over the same three cases. We need 5--11 times fewer unknowns but are 2--3
+        times slower.
 \end{itemize}
 
 % =====================================================================
@@ -549,30 +540,13 @@ two pulses & 0.74\% & 693 & 79 & 2.4 & 0.54\% & 799 & 94 & 5.4\\
 \end{enumerate}
 
 \paragraph{Limitations.}
-\begin{itemize}
-  \item \emph{Is it a reduced-order model?} Only locally. The number of unknowns still grows with the number of
-        leaves. It can also be seen as a discontinuous Galerkin method whose elements carry a learned nonlinear
-        shape function.
-  \item \emph{Trained range.} Leaves are limited to the sizes the decoder was trained on ($h=1/8$ to $1/64$), so
-        the coarsest tree has 64 leaves. We tested one equation, one viscosity and one box domain, in 2D.
-  \item \emph{Accuracy range.} The method is efficient around 0.5--1\% error. Pushing the tolerance further
-        costs much more for a small gain, and without adaptivity a coarse uniform tree drifts on the ridge
-        case (2.6\% error or more at $h=1/8$).
-  \item \emph{Time step and tuning.} $\Delta t=0.02\,h_{\min}/u_{\max}$ was found by experiment; we have no
-        stability analysis. \texttt{tol} was chosen on the same four test cases that we report: the decoder
-        never saw them, but the settings did.
-  \item \emph{Fairness.} The NM-ROM and POD baselines are our own implementations without hyper-reduction, and
-        Table~\ref{tab:cmp} mixes hardware, as marked. The errors do not depend on either.
-  \item \emph{Changes from the proposal.} We proposed a global bank plus \emph{overlapping} local corrections
-        and built it first; many of its unknowns were redundant and it needed dense solves. We moved to
-        non-overlapping leaves coupled by face fluxes and replaced the Poisson test by more Burgers cases.
-\end{itemize}
+At the 1\% error target, our solver took two to three times as long as Basilisk, the classical
+adaptive-mesh solver we tested. We will investigate the source of this runtime gap in our next experiments.
 
 \paragraph{Next steps.}
-The next goal is to compete with classical adaptive-mesh solvers on wall time, not only on unknowns. The direct
-route is a cheaper leaf: a smaller network, or fewer network points per leaf. Training on larger leaves would let
-smooth regions use fewer leaves, and local time stepping would remove the global step limit. After that come
-other kinds of sharp features (thin shear layers, vortices), domains with geometry, and 3D.
+The immediate priority is to reduce the cost of each decoder leaf, for example with a smaller network or fewer network evaluation points, and compare against adaptive-mesh solvers at matched accuracy and on matched hardware. Training the decoder on larger leaves may let smooth regions use fewer leaves. Local time stepping could also avoid setting the step size everywhere by the smallest leaf, though both changes require careful stability and accuracy checks.
+
+A second priority is to assess generalization on cases that were not used to choose the refinement tolerance. The tolerance in this study was selected using the four reported cases, so future evaluations should fix the settings first and then test independent initial conditions and, eventually, other viscosities. We have run exploratory 3D Navier--Stokes tests, but they are not included in these results. A systematic study of 3D shear layers and vortical flows, followed by domains with geometry, remains future work.
 
 \paragraph{Conclusion.}
 A regular NM-ROM cannot add resolution where the solution is sharp. Placing one small trained decoder on every
@@ -586,10 +560,10 @@ The code is in the repository submitted with this report. It contains the decode
 \paragraph{Individual contributions.}
 \emph{Tahmid Awal:} designed the method; implemented the tree, the decoder, its training and the solver; ran the
 experiments, baselines and checks; prepared the figures and wrote the report.
-\emph{Eric Gibson:} \todo{Eric: add your contribution statement here.}
+\emph{Eric Gibson:} ran exploratory 3D Navier–Stokes tests not included in the reported results, revised the motivation and wrote the next-steps section, and reviewed the mathematical formulation and results for clarity.
 
 \paragraph{Use of AI tools.}
-We used AI assistants extensively: Anthropic's Claude (through Claude Code) to write and refactor code, run
+We used AI assistants: Anthropic's Claude (through Claude Code) to write and refactor code, run
 experiments, generate tables, and draft and edit this report; and OpenAI Codex to review code and experiment
 design. The authors chose the method and the experiments, checked the results, and are responsible for the
 content.
