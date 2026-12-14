@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+
+% ---- setup close to the course homework preamble ----
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage[compact]{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=0pt,topsep=2pt,parsep=1pt,leftmargin=1.3em}
+\titlespacing*{\section}{0pt}{9pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt}{3pt}
+\titlespacing*{\paragraph}{0pt}{3pt plus 1pt}{0.7em}
+\setlength{\textfloatsep}{9pt plus 2pt}
+\setlength{\floatsep}{8pt plus 2pt}
+\setlength{\intextsep}{8pt plus 2pt}
+\renewcommand{\topfraction}{.95}\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.05}\renewcommand{\floatpagefraction}{.9}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Final Project Report}\rhead{\small Awal \& Gibson}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\jump}[1]{[\![#1]\!]}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+\title{\vspace{-1.5cm}\Large\textbf{Adaptive Nonlinear Reduced-Order Model:\\
+One Trained Decoder on Every Leaf of an Adaptive Quadtree}}
+\author{Tahmid Awal \quad Eric Gibson\\[1pt]
+\small Tufts University \quad \texttt{tawal01@tufts.edu}, \texttt{eric.gibson@tufts.edu}}
+\date{\small December 14, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-0.9cm}
+
+%%ABSTRACT%%
+
+% =====================================================================
+\section{Introduction}
+
+\paragraph{Problem.}
+Reduced-order models (ROMs) learn, offline, a low-dimensional description of the solutions of a PDE,
+$u\approx g(z)$, and then solve the PDE online for the few latent numbers $z$ instead of one unknown per grid
+point. Linear ROMs use a POD basis~\cite{carlberg2017galerkin}. \emph{Nonlinear-manifold ROMs} (NM-ROMs) replace
+the basis by a neural decoder $g$~\cite{lee2020model,kim2022nmrom,chen2023crom} and need far fewer latent numbers
+for smooth problems. They are the methods we compare with.
+
+\paragraph{Motivation.}
+A regular NM-ROM has \emph{one} latent vector and \emph{one} decoder for the whole domain. This is a problem
+when the solution has sharp, high-frequency detail in small regions: thin layers, steep gradients, narrow ridges.
+Moving fronts and shocks are the best-known examples, but only examples.
+\begin{itemize}
+  \item The single decoder must represent the sharp feature at every position and orientation it can take.
+  \item The only way to get more resolution is to make the whole model larger: a larger latent, a larger
+        decoder, a finer grid for the reduced solve. This raises the cost everywhere, although the detail lives
+        in a small part of the domain.
+  \item Even then the accuracy improves slowly. On our test problem, a 2D Burgers solution with a thin ridge that
+        steepens and moves (Section~\ref{sec:form}), an autoencoder NM-ROM goes from 24.7\% error with 64
+        latents to 23.4\% with 256. A CROM-style coordinate-network NM-ROM~\cite{chen2023crom} reaches 2.6\% with
+        64 latents and gets worse with 128. A linear POD model needs 4{,}096 modes to get below 1\% (the
+        Kolmogorov barrier~\cite{peherstorfer2022breaking}).
+\end{itemize}
+Classical solvers handle this with \emph{adaptive mesh refinement}: small cells only where the solution is
+sharp~\cite{berger1989amr,popinet2015quadtree}. A regular NM-ROM has nothing like it. Our goal is a reduced-order
+solver that can refine adaptively. The key observation is that a sharp feature looks simple \emph{locally}: inside
+a small box it is a smooth step or bump with some orientation, position and thickness, which a small decoder can
+describe with a few numbers.
+
+\paragraph{Approach.}
+We build an \emph{adaptive nonlinear reduced-order model}:
+\begin{itemize}
+  \item The domain is covered by the non-overlapping leaves of a quadtree.
+  \item \emph{Every} leaf holds only 10 numbers. One neural decoder, shared by all leaves and all levels and
+        trained on patches of past solutions, turns those numbers into the field on the leaf.
+  \item Each leaf advances its 10 numbers by projecting the PDE onto the directions its decoder can move in: a
+        $10\times10$ linear solve per leaf. Leaves are coupled only by numerical fluxes on shared faces. Time
+        stepping is explicit fourth-order Runge--Kutta (RK4).
+  \item Every few steps a leaf splits when its decoder cannot follow the PDE, and four leaves merge when one
+        decoder can hold their field. Both decisions use only the numerical solution. This is the adaptive
+        refinement that a regular NM-ROM lacks.
+\end{itemize}
+Related ideas exist: discontinuous Galerkin (DG) methods with non-polynomial bases~\cite{YuanShu2006}, Neural
+Galerkin schemes~\cite{du2021ednn,bruna2024neural}, domain-decomposition NM-ROMs~\cite{diaz2024ddnmrom}, and
+two recent methods with a decoder shared across subdomains~\cite{chung2026lsem,kim2026compatible}. Our work is
+the combination with an adaptive tree and an implementation from scratch.
+
+% =====================================================================
+\section{Mathematical Formulation}\label{sec:form}
+
+\paragraph{PDE and boundary conditions.}
+We solve the viscous Burgers equation for a scalar $u(\bm x,t)$ on the unit square $\Omega=(0,1)^2$:
+\begin{equation}\label{eq:burgers}
+  \partial_t u + u\,(\partial_x u+\partial_y u) \;=\; \nu\,\Delta u \quad\text{in }\Omega\times(0,T],\qquad
+  u=0 \ \text{on }\partial\Omega,\qquad u(\bm x,0)=u_0(\bm x),
+\end{equation}
+with $T=0.25$ and $\nu=10^{-3}$. Equation~\eqref{eq:burgers} is a conservation law with diffusion,
+\begin{equation}\label{eq:cons}
+  \partial_t u + \nabla\!\cdot\bm F(u) = \nu\,\Delta u,\qquad \bm F(u)=\tfrac12 u^2\,(1,1)^{\!\top}.
+\end{equation}
+Information travels along the diagonal with speed proportional to $u$, so large values overtake small ones and
+the profile steepens until diffusion balances it. The 1D travelling wave of~\eqref{eq:burgers} between states
+$u_L>u_R$ is $u=\bar u-\tfrac{\delta u}{2}\tanh\!\big(\delta u\,(x-\bar u t)/(4\nu)\big)$ with $\delta u=u_L-u_R$
+and $\bar u=\tfrac12(u_L+u_R)$, so a front has thickness of order $4\nu/\delta u$. For $\delta u\approx1$ and
+$\nu=10^{-3}$ this is about $1/250$ of the domain: a uniform grid needs several hundred points per axis, while the
+front itself occupies only a curve.
+
+\paragraph{Initial conditions.}
+All initial fields have the form
+$u_0(\bm x)=\sin^2(\pi x)\sin^2(\pi y)\,\big(b+\sum_j A_j\,G_j(\bm x)\big)$, where $G_j$ are (possibly rotated and
+elongated) Gaussians; the $\sin^2$ factor satisfies the wall condition. We use four fixed test cases:
+\emph{smooth} (no Gaussian; a control), \emph{pulse} (one compact Gaussian), \emph{ridge} (a thin Gaussian at
+$45^\circ$, the hardest case), and \emph{two pulses} (Fig.~\ref{fig:tree}). The decoder is trained on other,
+random fields of the same families. The four test cases are never used for training.
+
+\paragraph{Local form on a leaf.}
+Let $K$ be a leaf with outward normal $\bm n$. On a face of $K$ write $u^-$ for the value from inside $K$, $u^+$
+for the value from the neighbour, and $\jump{w}=w^+-w^-$. The field may jump across faces, so we use the strong
+form of a discontinuous Galerkin method: for a test function $v$ on $K$,
+\begin{equation}\label{eq:strong}
+  \int_K v\,\partial_t u\dd\bm x
+  =\int_K v\,\big[\nu\Delta u-\nabla\!\cdot\!\bm F(u)\big]\dd\bm x
+  +\int_{\partial K} v\,\Big[\big(\bm F(u^-)-\widehat{\bm F}\big)\!\cdot\!\bm n
+  +\nu\big(\tfrac12\jump{\partial_n u}+\tfrac{\eta}{h}\jump{u}\big)\Big]\dd s .
+\end{equation}
+The first integral is the PDE inside the leaf. The face integral is the only coupling between leaves:
+\begin{itemize}
+  \item $\widehat{\bm F}\!\cdot\!\bm n=\tfrac12\big(\bm F(u^-)+\bm F(u^+)\big)\!\cdot\!\bm n-\tfrac12\alpha\,(u^+-u^-)$
+        with $\alpha=\max(|u^-|,|u^+|)$ is the local Lax--Friedrichs flux~\cite{hesthaven2008nodal}; it adds
+        upwinding.
+  \item The viscous part replaces the leaf's own normal derivative by the average of the two sides and adds an
+        interior penalty~\cite{arnold2002unified} of strength $\eta/h$ ($\eta=10$) on the jump of $u$.
+  \item On a wall the outside state is the mirror state $u^+=-u^-$, which imposes $u=0$ weakly.
+\end{itemize}
+\emph{Consistency:} for a smooth exact solution all jumps vanish and \eqref{eq:strong} is the PDE tested with $v$.
+\emph{Conservation:} with $v=1$ and the divergence theorem, \eqref{eq:strong} becomes
+$\tfrac{\dd}{\dd t}\int_K u=\int_{\partial K}\big[-\widehat{\bm F}\!\cdot\!\bm n
++\nu\big(\tfrac12(\partial_nu^-+\partial_nu^+)+\tfrac\eta h\jump{u}\big)\big]\dd s$. Every term changes sign when
+seen from the neighbour, so the contributions of a shared face cancel and $\int_\Omega u$ changes only through
+the walls.
+
+\paragraph{Error measure.}
+The error of a run is the relative $L^2$ error
+$\|u_h(t)-u_{\rm ref}(t)\|_{L^2(\Omega)}/\|u_{\rm ref}(t)\|_{L^2(\Omega)}$; we report the \emph{worst} value over
+the five output times $t=0.05,0.10,\dots,0.25$. The reference $u_{\rm ref}$ is a spectral solution
+(Section~\ref{sec:ref}).
+
+\paragraph{Simplifying assumptions.}
+(i) One scalar equation in 2D, constant viscosity, a box domain and homogeneous Dirichlet walls. (ii) $\nu>0$, so
+the solution is smooth and sharp features are resolved, not captured; no limiter is used. (iii) The flow is
+advection dominated, which makes explicit time stepping acceptable.
+
+% =====================================================================
+\section{Numerical Methods}\label{sec:methods}
+
+\subsection{The reduced model: a tree of local decoders}\label{sec:decoder}
+A leaf at level $\ell$ is a square of width $h=2^{-\ell}$. We use levels 3 to 6 ($h=1/8$ to $1/64$). A leaf $K$
+with corner $\bm x_K$ holds 10 numbers $\bm\theta_K=(\bm z_K,a_K,s_K)$: a latent $\bm z_K\in\R^8$, an offset
+$a_K$ and a scale $s_K$. Its field is
+\begin{equation}\label{eq:dec}
+  u_K(\bm x)=a_K+s_K\;g_{\bm w}\big(\bm z_K,\bm\xi;\,c_K\big),\qquad \bm\xi=(\bm x-\bm x_K)/h_K\in[0,1]^2,\qquad
+  c_K=\log_2(\nu/h_K).
+\end{equation}
+The whole solution is the collection of leaf fields,
+\begin{equation}\label{eq:manifold}
+  u_h(\bm x,t)=\sum_{K\in\mathcal T(t)}\mathbf 1_K(\bm x)\,\Big[a_K(t)+s_K(t)\,g_{\bm w}\big(\bm z_K(t),\bm\xi_K(\bm x);c_K\big)\Big],
+\end{equation}
+where $\mathcal T(t)$ is the current set of leaves.
+
+\paragraph{How the NM-ROM is adapted to the tree.}
+A regular NM-ROM writes the whole solution as $u_h=g(\bm z(t))$. Our model keeps the three ingredients of an
+NM-ROM (a trained decoder, a few latent unknowns, a projection of the PDE) and makes each of them local.
+Table~\ref{tab:rom} lists the changes.
+
+\begin{table}[t]
+\centering\small
+\caption{From a regular NM-ROM to the adaptive model of this report.}
+\label{tab:rom}
+\begin{tabular}{@{}p{2.55cm}p{5.9cm}p{7.1cm}@{}}
+\toprule
+& Regular NM-ROM & Ours\\
+\midrule
+Representation & $u_h=g(\bm z)$: one decoder for the whole domain
+               & $u_K=a_K+s_K\,g_{\bm w}(\bm z_K,\bm\xi;c_K)$ on each leaf; the \emph{same} decoder on all leaves\\
+Unknowns       & one latent of fixed size
+               & 10 per leaf; the number of leaves changes in time\\
+Training data  & snapshots of the whole field
+               & leaf-sized patches cut from snapshots, at several sizes\\
+What it learns & every solution, with features at every position
+               & what a solution looks like inside one small box\\
+Online solve   & one nonlinear least-squares problem for the whole grid per step
+               & one $10\times10$ linear projection per leaf per stage; leaves coupled by face fluxes\\
+More resolution & retrain a larger model
+               & split leaves; nothing is retrained\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three design choices make the shared decoder work:
+\begin{itemize}
+  \item \textbf{Local coordinates.} The decoder sees the position $\bm\xi\in[0,1]^2$ inside the leaf, not the
+        position in the domain. A feature therefore looks the same to the network wherever the leaf is, and
+        translation is handled by the tree, not by the network.
+  \item \textbf{Offset and scale as unknowns.} $a_K$ and $s_K$ carry the mean and the amplitude of the leaf, so
+        the network only learns shapes.
+  \item \textbf{A leaf-size input.} $c_K$ tells the network how thick a viscous layer ($\sim\nu$) is relative
+        to the leaf ($h_K$). This is how one network serves all levels of the tree.
+\end{itemize}
+
+\paragraph{Decoder architecture.}
+$g_{\bm w}$ is a coordinate network whose first layer is produced by a hypernetwork~\cite{ha2017hypernetworks}.
+With $\sigma$ the GELU function,
+\begin{align}
+  \bm\tau &= \sigma\big(A_2\,\sigma(A_1[\bm z;c]+\bm b_1)+\bm b_2\big)\in\R^{256}
+      &&\text{(hypernetwork, once per leaf)}\nonumber\\
+  W &= W_0+H_W\bm\tau,\qquad \bm b=\bm b_0+H_b\bm\tau
+      &&\text{(first layer made from the latent)}\nonumber\\
+  \bm h_1 &= \tanh\!\big(W(2\bm\xi-1)+\bm b\big)\in\R^{48}
+      &&\text{(48 ridge features)}\label{eq:arch}\\
+  \bm h_{k} &= \sigma\big(\bm\gamma_k(\bm\tau)\odot(L_k\bm h_{k-1})+\bm\beta_k(\bm\tau)\big)\in\R^{128},\quad k=2,3
+      &&\text{(two hidden layers, modulated)}\nonumber\\
+  g &= \bm w_{\rm o}^{\top}[\bm h_3;\bm h_1]+b_{\rm o} .\nonumber
+\end{align}
+Each feature in $\bm h_1$ is a smooth step $\tanh(\bm w_i\!\cdot\!\bm\xi+b_i)$ whose direction, position and
+sharpness are set by the latent. A sharp layer of any orientation is therefore cheap to express, which a fixed
+basis cannot do. The scales and shifts $\bm\gamma_k,\bm\beta_k$ are linear in $\bm\tau$ (FiLM
+modulation~\cite{perez2018film}). The decoder has 260{,}049 weights. No feature shape is built in by hand.
+
+\paragraph{Training.}
+We solved 504 random initial fields with the reference solver and cut the solutions into leaves at levels 3--6
+(about $10^6$ leaves). Each leaf $P$ is normalized, $Y=(P-\operatorname{mean}P)/\operatorname{std}P$, so mean and
+standard deviation become $a$ and $s$. A small convolutional encoder $E$ per level maps $Y$ to a latent, and
+decoder and encoders are trained together as an autoencoder:
+\begin{equation}
+  \min_{\bm w,E}\;\; \mathbb E_{\text{leaves}}\;\frac1{256}\sum_{j=1}^{256}
+  \Big|\,g_{\bm w}\big(E(Y),\bm\xi_j;c\big)-Y(\bm\xi_j)\Big|^2 ,\qquad \bm\xi_j\ \text{random points in the leaf}.
+\end{equation}
+We use Adam~\cite{kingma2015adam} (cosine schedule, peak rate $10^{-3}$, 40{,}000 steps, 192 leaves per level
+per step); 25 of the 504 cases are held out for validation. Training takes 31 minutes on one GPU. After
+training, only the decoder enters the solver. The encoder is used only to start the fits of
+Section~\ref{sec:adapt}.
+
+\subsection{Evolving the reduced model: local projection}\label{sec:proj}
+The unknowns are the leaf parameters $\bm\theta_K(t)$. By the chain rule a leaf can only change along the columns
+of its Jacobian (its \emph{tangent space}):
+\begin{equation}\label{eq:tangent}
+  \partial_t u_K=J_K\,\dot{\bm\theta}_K,\qquad
+  J_K=\frac{\partial u_K}{\partial\bm\theta_K}
+     =\Big[\;s_K\frac{\partial g}{\partial z_1},\;\dots,\;s_K\frac{\partial g}{\partial z_8},\;\;1,\;\;g\;\Big].
+\end{equation}
+The PDE asks for a rate of change that is usually not in this 10-dimensional space. We take the closest one. Let
+$\mathcal N_K(u_h)$ denote the right-hand side of~\eqref{eq:strong}, volume and face terms together. Then
+\begin{equation}\label{eq:ls}
+  \dot{\bm\theta}_K=\arg\min_{\bm\phi\in\R^{10}}\;\big\|J_K\bm\phi-\mathcal N_K(u_h)\big\|^2_{L^2(K)}
+  \quad\Longleftrightarrow\quad
+  \underbrace{\Big(\int_K J_K^{\top}J_K\dd\bm x\Big)}_{M_K\ (10\times10)}\dot{\bm\theta}_K
+  =\underbrace{\int_K J_K^{\top}\,\mathcal N_K(u_h)\dd\bm x}_{\bm b_K}.
+\end{equation}
+The right form is~\eqref{eq:strong} with the tangent functions $v_i=\partial u_K/\partial\theta_{K,i}$ as test
+functions, i.e.\ a Galerkin projection. This is the Dirac--Frenkel principle, also called Neural
+Galerkin~\cite{bruna2024neural}, applied leaf by leaf with DG fluxes as the glue.
+\begin{itemize}
+  \item \textbf{Local.} Each leaf solves its own $10\times10$ system. The systems are independent given the
+        neighbour traces, so all leaves are solved in parallel. There is no global system and no Newton
+        iteration. A regular NM-ROM instead solves one nonlinear least-squares problem for the whole grid at
+        every step.
+  \item \textbf{Derivatives.} The terms in $\mathcal N_K$ need $\nabla u_K=(s_K/h_K)\nabla_{\bm\xi}g$ and
+        $\Delta u_K=(s_K/h_K^2)\Delta_{\bm\xi}g$. These and $\partial g/\partial\bm z$ are computed by automatic
+        differentiation of~\eqref{eq:arch}.
+  \item \textbf{Quadrature.} Integrals use $16\times16$ Gauss points in the leaf and 16 on each face: 320 network
+        points per leaf.
+  \item \textbf{Conditioning.} If a leaf is nearly flat ($s_K\approx0$) the latent columns of $J_K$ vanish. We
+        solve for $s_K\dot{\bm z}_K$ instead of $\dot{\bm z}_K$ and add a tiny damping $\delta D_K$
+        ($\delta=10^{-10}$) to $M_K$.
+  \item \textbf{Conservation.} The constant function is a column of $J_K$ (the one for $a_K$). Testing with it
+        gives exactly the conservation statement of Section~\ref{sec:form}, up to quadrature.
+  \item \textbf{Different leaf sizes.} On a face between a small and a large leaf the flux is integrated on the
+        small leaf's face, and the large leaf's decoder is evaluated at the matching points. Both sides use the
+        same flux value.
+\end{itemize}
+
+\paragraph{Time integration.}
+Writing $\dot{\bm\theta}=\bm\Theta(\bm\theta)$ for the result of~\eqref{eq:ls} on all leaves, we advance with
+classical RK4,
+$\bm\theta^{n+1}=\bm\theta^n+\tfrac{\Delta t}{6}(\bm k_1+2\bm k_2+2\bm k_3+\bm k_4)$, with one global step
+$\Delta t=0.02\,h_{\min}/u_{\max}$ ($h_{\min}$: smallest leaf, $u_{\max}$: largest $|u|$). The factor $0.02$ was
+found by experiment.
+
+\subsection{Adaptive refinement: splitting and merging leaves}\label{sec:adapt}
+This is the part a regular NM-ROM does not have. Every 5 steps the tree is updated, using only the numerical
+solution.
+
+\paragraph{When to split: the projection residual.}
+The least-squares problem~\eqref{eq:ls} has a residual: the part of the PDE that the leaf's decoder cannot
+follow,
+\begin{equation}\label{eq:eta}
+  \rho_K=\big\|\mathcal N_K(u_h)-J_K\dot{\bm\theta}_K\big\|_{L^2(\hat K)},\qquad
+  \eta_K=\rho_K\cdot\frac{h_K}{u_{\max}}\cdot\frac1{u_{\max}}\cdot\frac{h_K}{h_0} ,\qquad h_0=\tfrac18 .
+\end{equation}
+$\rho_K$ is an error per unit time, measured on the unit leaf $\hat K$. Multiplying by $h_K/u_{\max}$, the time a
+feature needs to cross the leaf, and dividing by $u_{\max}$ gives the relative error the leaf commits while the
+feature passes. The last factor weights the leaf by its size, so that $\eta_K$ estimates the leaf's share of the
+\emph{global} $L^2$ error. It costs nothing extra: it is a by-product of~\eqref{eq:ls}. A leaf is split into its four
+children if $\eta_K>\texttt{tol}$ and $\ell_K<\ell_{\max}$.
+
+\paragraph{How to split: fit the children.}
+Child $i$ covers the quadrant $\bm o_i+[0,\tfrac12]^2$ of the parent, $\bm o_i\in\{0,\tfrac12\}^2$. It must
+reproduce the parent's field there, $v_i(\bm\xi')=u_K\big(\bm o_i+\bm\xi'/2\big)$, with its own 10 numbers and
+with $c$ raised by one because $h$ is halved:
+\begin{equation}\label{eq:fit}
+  \bm\theta_{K_i}=\arg\min_{(\bm z,a,s)}\;\sum_{j}\Big|\,a+s\,g_{\bm w}(\bm z,\bm\xi'_j;c_K+1)-v_i(\bm\xi'_j)\Big|^2 .
+\end{equation}
+This is a small nonlinear least-squares problem per child. The encoder gives the starting latent, and a few
+Levenberg--Marquardt steps $\big(G^{\top}G+\lambda\operatorname{diag}(G^{\top}G)\big)\bm\delta=-G^{\top}\bm r$
+refine it ($G$: Jacobian of the residual $\bm r$; $\lambda$ is reduced after an accepted step and increased
+after a rejected one). Finally the offset $a$ is set so that the child's mean equals the mean of $v_i$. The
+integral of $u$ is therefore unchanged by a split.
+
+\paragraph{When and how to merge.}
+Four sibling leaves are merged into their parent $P$ if two conditions hold.
+\begin{itemize}
+  \item \emph{Calm:} all four have $\eta<\texttt{tol}/4$.
+  \item \emph{One decoder is enough:} we fit one parent leaf to the union $U$ of the four fields with the same
+        procedure as~\eqref{eq:fit} (now with $c_P=c_K-1$), and accept only if the fit is accurate,
+        $\|u_P-U\|_{L^2(\hat P)}/u_{\max}\cdot h_P/h_0<3\times10^{-3}$.
+\end{itemize}
+If the fit is rejected the four leaves stay, and the group is not tried again for a while. The parent's offset is
+set to keep the mean, so merging also keeps the integral.
+
+\paragraph{Keeping the tree regular.}
+After splits and merges the tree is made \emph{2:1 balanced} again: a leaf with a neighbour more than one level
+finer is split. A face is then shared by two equal leaves or is one half of a larger leaf's face, which is the
+only case the flux computation has to handle. A new leaf is not changed again for 4 checks, which prevents
+split--merge cycles.
+
+\paragraph{Initial tree.}
+The tree starts uniform at level 3 (64 leaves). Each leaf is fitted to $u_0$ with~\eqref{eq:fit}. Leaves whose
+fit error exceeds $3\times10^{-3}$ are split, and the process repeats. Algorithm~1 summarizes the solver. Its
+only two inputs are \texttt{tol} and the deepest level $\ell_{\max}$.
+
+\begin{figure}[t]
+\small\hrule\vspace{3pt}
+\textbf{Algorithm 1:} Adaptive nonlinear reduced-order solver\vspace{3pt}\hrule\vspace{4pt}
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=0pt,topsep=0pt]
+  \item Fit $u_0$ on a uniform tree with~\eqref{eq:fit}; split leaves with a poor fit.
+  \item \textbf{while} $t<T$:
+  \begin{enumerate}[label=\alph*.,leftmargin=1.6em,itemsep=0pt,topsep=0pt]
+    \item $\Delta t\gets0.02\,h_{\min}/u_{\max}$.
+    \item \textbf{5 RK4 steps.} In every stage: evaluate the decoder and its derivatives on all leaves; compute
+          the fluxes on all faces; solve the $10\times10$ system~\eqref{eq:ls} on every leaf.
+    \item Compute $\eta_K$~\eqref{eq:eta}. \textbf{Split} leaves with $\eta_K>\texttt{tol}$ and fit their
+          children~\eqref{eq:fit}.
+    \item \textbf{Merge} calm sibling groups whose union one leaf can fit. Restore the 2:1 balance.
+  \end{enumerate}
+\end{enumerate}
+\vspace{2pt}\hrule
+\end{figure}
+
+\subsection{Reference solver, baselines and implementation}\label{sec:ref}
+\emph{Reference.} We wrote a pseudo-spectral solver: $u$ is a sine series (which satisfies the wall condition),
+the nonlinear term is formed on a 3/2-padded grid, and time stepping is ETDRK4~\cite{cox2002etd}. The reference
+uses $1024^2$ modes; it is used only to measure errors and to make training data.
+
+\emph{Baselines.} Regular (global) ROMs in our own implementations, without hyper-reduction: an autoencoder
+NM-ROM and a CROM-style NM-ROM, both solved by least-squares Petrov--Galerkin (LSPG) projection, and a linear POD
+model with the same solve. For context we also ran Basilisk~\cite{basilisk,popinet2015quadtree}, an open-source
+classical adaptive-mesh code.
+
+\emph{Implementation and parallelization.} The code is Python with JAX~\cite{jax2018github}; training uses
+Optax~\cite{deepmind2020jax}, tree bookkeeping NumPy~\cite{harris2020numpy}, and plots
+Matplotlib~\cite{hunter2007matplotlib}. We wrote the tree, the decoder, its training, the solver, the reference
+solver and the ROM baselines ourselves. The solver is data-parallel on one GPU:
+\begin{itemize}
+  \item All leaves live in one array of shape (leaves, 10). The right-hand side is written for one leaf and one
+        point and mapped over leaves and quadrature points with \texttt{vmap}. The hypernetwork runs once per
+        leaf, the small coordinate network once per point, and the $10\times10$ systems are solved as one batch.
+        Faces gather their two sides through precomputed index arrays.
+  \item The 5 RK4 steps between two tree updates are one just-in-time compiled loop on the GPU. Arrays are padded
+        to a few bucket sizes so that one compiled kernel serves many trees.
+  \item Splitting, merging and balancing run on the host with vectorized NumPy; the fits of~\eqref{eq:fit} run
+        batched on the GPU.
+\end{itemize}
+State and small solves are in double precision; the network is evaluated in single precision, which we checked
+does not change the errors.

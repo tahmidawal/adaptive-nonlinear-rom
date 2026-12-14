@@ -1,0 +1,183 @@
+
+% =====================================================================
+\section{Results}\label{sec:results}
+
+All tests use the four held-out cases of Section~\ref{sec:form}. Our runs are on one workstation with an NVIDIA
+GB10 GPU; times are \emph{warm} (one-off compilation excluded). In every run all leaves are decoder leaves.
+
+\subsection{What the solver does}
+
+Fig.~\ref{fig:tree} shows two runs. The tree starts with small leaves on the sharp feature. As the feature
+steepens and moves, leaves split ahead of it and merge behind it, and the rest of the domain stays at the
+coarsest level. Fig.~\ref{fig:compare} compares the final state with the reference: the sharp edge is in the
+right place and the difference is small everywhere.
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=.8\linewidth]{figures/tree.pdf}
+\caption{Our solution with its tree for the ridge case (top) and the two-pulses case (bottom),
+$\texttt{tol}=0.02$. Every square is one leaf with 10 unknowns. Leaves split where the solution becomes sharp
+and merge again behind it.}
+\label{fig:tree}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.68\linewidth]{figures/compare.pdf}
+\caption{Ridge case at the final time $t=0.25$: reference solution, our solution (@@NLEAF@@ leaves, @@NUNK@@
+unknowns), and the difference. The relative $L^2$ error is @@EFINAL@@.}
+\label{fig:compare}
+\end{figure}
+
+\subsection{Accuracy against regular NM-ROMs}
+
+Table~\ref{tab:cmp} is the main result. The target is 1\% error. Each regular ROM is shown at several sizes, and our
+method at two tolerances, on the three cases with sharp features.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Worst error over the output times on the three held-out cases with sharp features. Unknowns are the
+numbers advanced in time (the latent size for the regular ROMs). Errors at or below the 1\% target are in bold.
+Rows marked $^\dagger$ ran on a faster NVIDIA A100 GPU.}
+\label{tab:cmp}
+\begin{tabular}{@{}l r rrr c r@{}}
+\toprule
+Method & Unknowns & Pulse & Ridge & Two pulses & Reaches 1\%? & Seconds\\
+\midrule
+@@CMP_ROWS@@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Regular NM-ROMs do not reach 1\%, and growing them does not help.} Four times more latents take
+        the autoencoder NM-ROM only from 19--25\% to 18--23\%. The CROM-style NM-ROM is at 2.6--2.8\% with 64
+        latents and gets worse with 128.
+  \item \textbf{Ours reaches 1\% on every case.} The adaptive decoder tree is at 0.7\% with about 700 unknowns.
+  \item \textbf{Ours can refine.} Tightening the tolerance from 0.05 to 0.02 lowers the error to 0.5\% by adding
+        leaves only where they are needed. This is the behaviour we wanted from a reduced-order solver.
+  \item \textbf{The linear ROM needs thousands of modes.} POD gets below 1\% on all three cases only with
+        4{,}096 global modes, and each of its steps is a dense solve of that size (about two minutes in
+        total). Ours needs a few seconds.
+\end{itemize}
+
+Table~\ref{tab:adapt} gives the details of our runs on all four cases. On the smooth case, where there is
+nothing to refine, the tree simply stays at its 64 coarsest leaves.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Our method on the four held-out cases at two tolerances: worst error, unknowns (time average), largest
+number of leaves during the run, and warm seconds.}
+\label{tab:adapt}
+\begin{tabular}{@{}l rrrr @{\hskip 16pt} rrrr@{}}
+\toprule
+& \multicolumn{4}{c}{$\texttt{tol}=0.05$, $\ell_{\max}=4$} & \multicolumn{4}{c}{$\texttt{tol}=0.02$, $\ell_{\max}=5$}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Case & Error & Unknowns & Leaves & Seconds & Error & Unknowns & Leaves & Seconds\\
+\midrule
+@@ADAPT_ROWS@@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Checks and cost}
+
+\paragraph{Is the solver correct?}
+\begin{itemize}
+  \item \textbf{Derivatives.} The decoder's Jacobian, gradient and Laplacian from automatic differentiation
+        agree with finite differences to relative errors of @@TAN@@, @@GRAD@@ and @@LAP@@.
+  \item \textbf{Order in time.} On a fixed tree we halved $\Delta t$ three times. The error against a run with
+        a much smaller step falls by a factor of 16 each time: observed orders @@RK4ORD@@, as expected for
+        RK4.
+  \item \textbf{Conservation.} The flux seen from the two sides of a face sums to exactly zero, and over a whole
+        solve $\int_\Omega u$ stays within @@INTEG@@ of the reference on all four cases. Splitting a leaf and
+        merging it back changes the field by only 0.04\%.
+  \item \textbf{The decoder generalizes.} On leaves of width $1/8$ it fits the held-out reference fields to
+        0.6--0.75\% (no solve). A \emph{linear} POD basis built from the same training leaves, with the same
+        number of unknowns, gives 11--17\%: the gain comes from the nonlinearity, not from the data alone.
+\end{itemize}
+
+\paragraph{What does it cost?}
+\begin{itemize}
+  \item One RK4 step costs about @@USLEAF@@\,$\mu$s per leaf on the GPU, and this is the same from 64 to
+        4{,}096 leaves. The cost of a run is therefore the number of leaves times the number of steps, as
+        expected for a local explicit method.
+  \item A leaf is expensive: every step evaluates the network and its derivatives at 320 points, four times.
+        One CPU core is about @@CPUX@@ times slower than the GPU.
+  \item \textbf{Where we do not win yet.} A classical adaptive-mesh code, Basilisk, reaches the same 1\% on
+        these cases with @@BASUNK@@ cells in @@BASSEC@@\,s on one CPU core of the same machine. We need 5--11
+        times fewer unknowns but are 2--3 times slower.
+\end{itemize}
+
+% =====================================================================
+\section{Discussion and Conclusions}\label{sec:disc}
+
+\paragraph{Findings.}
+\begin{enumerate}
+  \item \textbf{A reduced-order solver can refine adaptively.} With one decoder shared by all leaves and 10
+        numbers per leaf, the tree adds resolution only where the solution is sharp, and one tolerance controls
+        the accuracy.
+  \item \textbf{It captures sharp detail that regular NM-ROMs miss.} The full solve reaches @@ERR05@@\% error on
+        held-out cases with @@UNK05@@ unknowns. The regular NM-ROMs stayed at 2.6--25\% at every size we tried.
+  \item \textbf{The math is simple and local.} Time stepping is a $10\times10$ least-squares projection per
+        leaf, and its residual is the refinement indicator. Splitting and merging are small fits.
+  \item \textbf{It is not yet faster than a classical adaptive mesh.} It needs several times fewer unknowns,
+        but each unknown costs a network evaluation.
+\end{enumerate}
+
+\paragraph{Limitations.}
+\begin{itemize}
+  \item \emph{Is it a reduced-order model?} Only locally. The number of unknowns still grows with the number of
+        leaves. It can also be seen as a discontinuous Galerkin method whose elements carry a learned nonlinear
+        shape function.
+  \item \emph{Trained range.} Leaves are limited to the sizes the decoder was trained on ($h=1/8$ to $1/64$), so
+        the coarsest tree has 64 leaves. We tested one equation, one viscosity and one box domain, in 2D.
+  \item \emph{Accuracy range.} The method is efficient around 0.5--1\% error. Pushing the tolerance further
+        costs much more for a small gain, and without adaptivity a coarse uniform tree drifts on the ridge
+        case (2.6\% error or more at $h=1/8$).
+  \item \emph{Time step and tuning.} $\Delta t=0.02\,h_{\min}/u_{\max}$ was found by experiment; we have no
+        stability analysis. \texttt{tol} was chosen on the same four test cases that we report: the decoder
+        never saw them, but the settings did.
+  \item \emph{Fairness.} The NM-ROM and POD baselines are our own implementations without hyper-reduction, and
+        Table~\ref{tab:cmp} mixes hardware, as marked. The errors do not depend on either.
+  \item \emph{Changes from the proposal.} We proposed a global bank plus \emph{overlapping} local corrections
+        and built it first; many of its unknowns were redundant and it needed dense solves. We moved to
+        non-overlapping leaves coupled by face fluxes and replaced the Poisson test by more Burgers cases.
+\end{itemize}
+
+\paragraph{Next steps.}
+The next goal is to compete with classical adaptive-mesh solvers on wall time, not only on unknowns. The direct
+route is a cheaper leaf: a smaller network, or fewer network points per leaf. Training on larger leaves would let
+smooth regions use fewer leaves, and local time stepping would remove the global step limit. After that come
+other kinds of sharp features (thin shear layers, vortices), domains with geometry, and 3D.
+
+\paragraph{Conclusion.}
+A regular NM-ROM cannot add resolution where the solution is sharp. Placing one small trained decoder on every
+leaf of an adaptive quadtree gives a reduced-order solver that can: it solves problems with sharp moving features
+to under 1\% error with a few hundred unknowns, where regular NM-ROMs do not reach 1\% at any size we tried.
+
+% =====================================================================
+\paragraph{Code availability.}
+@@CODE_TEXT@@
+
+\paragraph{Individual contributions.}
+\emph{Tahmid Awal:} designed the method; implemented the tree, the decoder, its training and the solver; ran the
+experiments, baselines and checks; prepared the figures and wrote the report.
+\emph{Eric Gibson:} \todo{Eric: add your contribution statement here.}
+
+\paragraph{Use of AI tools.}
+We used AI assistants extensively: Anthropic's Claude (through Claude Code) to write and refactor code, run
+experiments, generate tables, and draft and edit this report; and OpenAI Codex to review code and experiment
+design. The authors chose the method and the experiments, checked the results, and are responsible for the
+content.
+
+{\footnotesize
+\renewcommand{\refname}{\normalsize References}\vspace{-4pt}
+\let\oldbibitem\bibitem\renewcommand{\bibitem}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\oldbibitem}
+\begin{multicols}{2}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{multicols}
+}
+
+\end{document}

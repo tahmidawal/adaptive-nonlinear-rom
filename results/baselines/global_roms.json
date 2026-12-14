@@ -1,0 +1,1180 @@
+{
+ "description": "2D Burgers benchmark v1, viscosity 0.001, development cases. Worst relative L2 error over the five output times; warm solve seconds on one A100 GPU. Produced in the study repository (Tunable-NM-ROM-Claude, lane exp/2026-11-18-burgers-tree-embeddings); not re-run from this repository.",
+ "source_commit": "78a3a850b8346a43274b53c97716577ba80a4c52",
+ "reduced_models": [
+  {
+   "job": "b12romsolve",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 64,
+   "training_snapshots": 1200,
+   "train_seconds": 8.408114199526608,
+   "case": "devA_smooth",
+   "worst_evolved": 0.23732647360817877,
+   "wall_seconds": 0.29575121589004993
+  },
+  {
+   "job": "b12romsolve",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 64,
+   "training_snapshots": 1200,
+   "train_seconds": 8.408114199526608,
+   "case": "devB_pulse",
+   "worst_evolved": 0.1584573205072208,
+   "wall_seconds": 0.29561083391308784
+  },
+  {
+   "job": "b12romsolve",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 64,
+   "training_snapshots": 1200,
+   "train_seconds": 8.408114199526608,
+   "case": "devC_ridge",
+   "worst_evolved": 0.23581695584824522,
+   "wall_seconds": 0.29574162792414427
+  },
+  {
+   "job": "b12romsolve",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 64,
+   "training_snapshots": 1200,
+   "train_seconds": 8.408114199526608,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.16507810976277013,
+   "wall_seconds": 0.29560132324695587
+  },
+  {
+   "job": "b12romsolve",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 256,
+   "training_snapshots": 1200,
+   "train_seconds": 8.408114199526608,
+   "case": "devA_smooth",
+   "worst_evolved": 0.10884425704778791,
+   "wall_seconds": 1.3410072214901447
+  },
+  {
+   "job": "b12romsolve",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 256,
+   "training_snapshots": 1200,
+   "train_seconds": 8.408114199526608,
+   "case": "devB_pulse",
+   "worst_evolved": 0.0605904157195547,
+   "wall_seconds": 1.3415754493325949
+  },
+  {
+   "job": "b12romsolve",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 256,
+   "training_snapshots": 1200,
+   "train_seconds": 8.408114199526608,
+   "case": "devC_ridge",
+   "worst_evolved": 0.10114135000090857,
+   "wall_seconds": 1.3414929397404194
+  },
+  {
+   "job": "b12romsolve",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 256,
+   "training_snapshots": 1200,
+   "train_seconds": 8.408114199526608,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.06101518775706351,
+   "wall_seconds": 1.3422846728935838
+  },
+  {
+   "job": "b12romsolve",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 1024,
+   "training_snapshots": 1200,
+   "train_seconds": 8.408114199526608,
+   "case": "devA_smooth",
+   "worst_evolved": 0.05340673706856981,
+   "wall_seconds": 10.862987332046032
+  },
+  {
+   "job": "b12romsolve",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 1024,
+   "training_snapshots": 1200,
+   "train_seconds": 8.408114199526608,
+   "case": "devB_pulse",
+   "worst_evolved": 0.012699579059005105,
+   "wall_seconds": 10.932118103839457
+  },
+  {
+   "job": "b12romsolve",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 1024,
+   "training_snapshots": 1200,
+   "train_seconds": 8.408114199526608,
+   "case": "devC_ridge",
+   "worst_evolved": 0.034402505750524066,
+   "wall_seconds": 10.963891992345452
+  },
+  {
+   "job": "b12romsolve",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 1024,
+   "training_snapshots": 1200,
+   "train_seconds": 8.408114199526608,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.015721117278125994,
+   "wall_seconds": 10.977818888612092
+  },
+  {
+   "job": "b12romsolve",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 16,
+   "training_snapshots": 1200,
+   "train_seconds": 81.7264634044841,
+   "case": "devA_smooth",
+   "worst_evolved": 0.6313339218244001,
+   "wall_seconds": 1.0354333138093352
+  },
+  {
+   "job": "b12romsolve",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 16,
+   "training_snapshots": 1200,
+   "train_seconds": 81.7264634044841,
+   "case": "devB_pulse",
+   "worst_evolved": 0.3197518643722816,
+   "wall_seconds": 1.0349097363650799
+  },
+  {
+   "job": "b12romsolve",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 16,
+   "training_snapshots": 1200,
+   "train_seconds": 81.7264634044841,
+   "case": "devC_ridge",
+   "worst_evolved": 0.3006408181570473,
+   "wall_seconds": 1.034330983646214
+  },
+  {
+   "job": "b12romsolve",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 16,
+   "training_snapshots": 1200,
+   "train_seconds": 81.7264634044841,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.30678844641677494,
+   "wall_seconds": 1.0334959095343947
+  },
+  {
+   "job": "b12romsolve",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 64,
+   "training_snapshots": 1200,
+   "train_seconds": 79.86004768218845,
+   "case": "devA_smooth",
+   "worst_evolved": 0.4823693278955714,
+   "wall_seconds": 1.5528401946648955
+  },
+  {
+   "job": "b12romsolve",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 64,
+   "training_snapshots": 1200,
+   "train_seconds": 79.86004768218845,
+   "case": "devB_pulse",
+   "worst_evolved": 0.19716438087499097,
+   "wall_seconds": 1.5507479272782803
+  },
+  {
+   "job": "b12romsolve",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 64,
+   "training_snapshots": 1200,
+   "train_seconds": 79.86004768218845,
+   "case": "devC_ridge",
+   "worst_evolved": 0.250733919306247,
+   "wall_seconds": 1.5491578727960587
+  },
+  {
+   "job": "b12romsolve",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 64,
+   "training_snapshots": 1200,
+   "train_seconds": 79.86004768218845,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.21915898953889343,
+   "wall_seconds": 1.547917085699737
+  },
+  {
+   "job": "b12romsolve",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 32,
+   "training_snapshots": 1200,
+   "train_seconds": 212.12065453547984,
+   "case": "devA_smooth",
+   "worst_evolved": 0.20694536130742294,
+   "wall_seconds": 6.709604844450951
+  },
+  {
+   "job": "b12romsolve",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 32,
+   "training_snapshots": 1200,
+   "train_seconds": 212.12065453547984,
+   "case": "devB_pulse",
+   "worst_evolved": 0.10000205939643564,
+   "wall_seconds": 6.719095200300217
+  },
+  {
+   "job": "b12romsolve",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 32,
+   "training_snapshots": 1200,
+   "train_seconds": 212.12065453547984,
+   "case": "devC_ridge",
+   "worst_evolved": 0.06542876404942542,
+   "wall_seconds": 6.72392309922725
+  },
+  {
+   "job": "b12romsolve",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 32,
+   "training_snapshots": 1200,
+   "train_seconds": 212.12065453547984,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.0716518238639453,
+   "wall_seconds": 6.730590681545436
+  },
+  {
+   "job": "b12romsolve",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 64,
+   "training_snapshots": 1200,
+   "train_seconds": 214.75941650848836,
+   "case": "devA_smooth",
+   "worst_evolved": 0.23746041613907565,
+   "wall_seconds": 12.069579420611262
+  },
+  {
+   "job": "b12romsolve",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 64,
+   "training_snapshots": 1200,
+   "train_seconds": 214.75941650848836,
+   "case": "devB_pulse",
+   "worst_evolved": 0.07263750038078391,
+   "wall_seconds": 12.090059799142182
+  },
+  {
+   "job": "b12romsolve",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 64,
+   "training_snapshots": 1200,
+   "train_seconds": 214.75941650848836,
+   "case": "devC_ridge",
+   "worst_evolved": 0.07146719700636768,
+   "wall_seconds": 12.101594211533666
+  },
+  {
+   "job": "b12romsolve",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 64,
+   "training_snapshots": 1200,
+   "train_seconds": 214.75941650848836,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.08866199009262535,
+   "wall_seconds": 12.115145288407803
+  },
+  {
+   "job": "b13podae",
+   "method": "Unreduced 256^2 finite-difference solve",
+   "kind": "fom",
+   "size": 65536,
+   "training_snapshots": 5424,
+   "train_seconds": 0.0,
+   "case": "devA_smooth",
+   "worst_evolved": 1.7778487272359774e-06,
+   "wall_seconds": 0.18239860888570547
+  },
+  {
+   "job": "b13podae",
+   "method": "Unreduced 256^2 finite-difference solve",
+   "kind": "fom",
+   "size": 65536,
+   "training_snapshots": 5424,
+   "train_seconds": 0.0,
+   "case": "devB_pulse",
+   "worst_evolved": 0.0013718994687932078,
+   "wall_seconds": 0.03502712678164244
+  },
+  {
+   "job": "b13podae",
+   "method": "Unreduced 256^2 finite-difference solve",
+   "kind": "fom",
+   "size": 65536,
+   "training_snapshots": 5424,
+   "train_seconds": 0.0,
+   "case": "devC_ridge",
+   "worst_evolved": 0.005306301161678029,
+   "wall_seconds": 0.034963262267410755
+  },
+  {
+   "job": "b13podae",
+   "method": "Unreduced 256^2 finite-difference solve",
+   "kind": "fom",
+   "size": 65536,
+   "training_snapshots": 5424,
+   "train_seconds": 0.0,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.0018325237304504772,
+   "wall_seconds": 0.03493283875286579
+  },
+  {
+   "job": "b13podae",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 1024,
+   "training_snapshots": 5424,
+   "train_seconds": 74.52569532766938,
+   "case": "devA_smooth",
+   "worst_evolved": 0.05269684538229314,
+   "wall_seconds": 11.08292247634381
+  },
+  {
+   "job": "b13podae",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 1024,
+   "training_snapshots": 5424,
+   "train_seconds": 74.52569532766938,
+   "case": "devB_pulse",
+   "worst_evolved": 0.014342727509295635,
+   "wall_seconds": 11.033682112582028
+  },
+  {
+   "job": "b13podae",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 1024,
+   "training_snapshots": 5424,
+   "train_seconds": 74.52569532766938,
+   "case": "devC_ridge",
+   "worst_evolved": 0.031786872056015186,
+   "wall_seconds": 11.065325431525707
+  },
+  {
+   "job": "b13podae",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 1024,
+   "training_snapshots": 5424,
+   "train_seconds": 74.52569532766938,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.01448100924573402,
+   "wall_seconds": 11.08194584120065
+  },
+  {
+   "job": "b13podae",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 2048,
+   "training_snapshots": 5424,
+   "train_seconds": 74.52569532766938,
+   "case": "devA_smooth",
+   "worst_evolved": 0.03558751833135904,
+   "wall_seconds": 35.51665778551251
+  },
+  {
+   "job": "b13podae",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 2048,
+   "training_snapshots": 5424,
+   "train_seconds": 74.52569532766938,
+   "case": "devB_pulse",
+   "worst_evolved": 0.004560874259552143,
+   "wall_seconds": 35.66128881368786
+  },
+  {
+   "job": "b13podae",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 2048,
+   "training_snapshots": 5424,
+   "train_seconds": 74.52569532766938,
+   "case": "devC_ridge",
+   "worst_evolved": 0.015224783451178673,
+   "wall_seconds": 35.77547603007406
+  },
+  {
+   "job": "b13podae",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 2048,
+   "training_snapshots": 5424,
+   "train_seconds": 74.52569532766938,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.004387270296563258,
+   "wall_seconds": 35.81781991198659
+  },
+  {
+   "job": "b13podae",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 4096,
+   "training_snapshots": 5424,
+   "train_seconds": 74.52569532766938,
+   "case": "devA_smooth",
+   "worst_evolved": 0.012441781095261681,
+   "wall_seconds": 127.93601509649307
+  },
+  {
+   "job": "b13podae",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 4096,
+   "training_snapshots": 5424,
+   "train_seconds": 74.52569532766938,
+   "case": "devB_pulse",
+   "worst_evolved": 0.0016526124305884856,
+   "wall_seconds": 128.11892000120133
+  },
+  {
+   "job": "b13podae",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 4096,
+   "training_snapshots": 5424,
+   "train_seconds": 74.52569532766938,
+   "case": "devC_ridge",
+   "worst_evolved": 0.006945142433346476,
+   "wall_seconds": 127.9671048047021
+  },
+  {
+   "job": "b13podae",
+   "method": "POD + LSPG",
+   "kind": "pod",
+   "size": 4096,
+   "training_snapshots": 5424,
+   "train_seconds": 74.52569532766938,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.0020334850302174473,
+   "wall_seconds": 127.93685467727482
+  },
+  {
+   "job": "b13podae",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 64,
+   "training_snapshots": 5424,
+   "train_seconds": 335.41168585419655,
+   "case": "devA_smooth",
+   "worst_evolved": 0.3491150952412781,
+   "wall_seconds": 2.988211034797132
+  },
+  {
+   "job": "b13podae",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 64,
+   "training_snapshots": 5424,
+   "train_seconds": 335.41168585419655,
+   "case": "devB_pulse",
+   "worst_evolved": 0.1931258697593454,
+   "wall_seconds": 2.8934376360848546
+  },
+  {
+   "job": "b13podae",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 64,
+   "training_snapshots": 5424,
+   "train_seconds": 335.41168585419655,
+   "case": "devC_ridge",
+   "worst_evolved": 0.24675654417231538,
+   "wall_seconds": 2.892350030131638
+  },
+  {
+   "job": "b13podae",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 64,
+   "training_snapshots": 5424,
+   "train_seconds": 335.41168585419655,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.20527269901724013,
+   "wall_seconds": 2.8904720982536674
+  },
+  {
+   "job": "b13podae",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 256,
+   "training_snapshots": 5424,
+   "train_seconds": 332.2900729877874,
+   "case": "devA_smooth",
+   "worst_evolved": 0.34494417454214027,
+   "wall_seconds": 8.078801453113556
+  },
+  {
+   "job": "b13podae",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 256,
+   "training_snapshots": 5424,
+   "train_seconds": 332.2900729877874,
+   "case": "devB_pulse",
+   "worst_evolved": 0.17696886301815926,
+   "wall_seconds": 8.018702793866396
+  },
+  {
+   "job": "b13podae",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 256,
+   "training_snapshots": 5424,
+   "train_seconds": 332.2900729877874,
+   "case": "devC_ridge",
+   "worst_evolved": 0.23402100291626957,
+   "wall_seconds": 8.004631950519979
+  },
+  {
+   "job": "b13podae",
+   "method": "Autoencoder NM-ROM + LSPG",
+   "kind": "ae",
+   "size": 256,
+   "training_snapshots": 5424,
+   "train_seconds": 332.2900729877874,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.18102411112108294,
+   "wall_seconds": 8.00196092389524
+  },
+  {
+   "job": "b13coord",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 64,
+   "training_snapshots": 5424,
+   "train_seconds": 4811.53963843314,
+   "case": "devA_smooth",
+   "worst_evolved": 0.07051896429362862,
+   "wall_seconds": 49.340105567127466
+  },
+  {
+   "job": "b13coord",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 64,
+   "training_snapshots": 5424,
+   "train_seconds": 4811.53963843314,
+   "case": "devB_pulse",
+   "worst_evolved": 0.027823315274175975,
+   "wall_seconds": 49.38106270227581
+  },
+  {
+   "job": "b13coord",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 64,
+   "training_snapshots": 5424,
+   "train_seconds": 4811.53963843314,
+   "case": "devC_ridge",
+   "worst_evolved": 0.02571579743474109,
+   "wall_seconds": 49.42559091700241
+  },
+  {
+   "job": "b13coord",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 64,
+   "training_snapshots": 5424,
+   "train_seconds": 4811.53963843314,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.025514470076402018,
+   "wall_seconds": 49.434431951958686
+  },
+  {
+   "job": "b13coord",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 128,
+   "training_snapshots": 5424,
+   "train_seconds": 4903.109737386927,
+   "case": "devA_smooth",
+   "worst_evolved": 0.13854761292982848,
+   "wall_seconds": 98.91908146301284
+  },
+  {
+   "job": "b13coord",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 128,
+   "training_snapshots": 5424,
+   "train_seconds": 4903.109737386927,
+   "case": "devB_pulse",
+   "worst_evolved": 0.037382229526979505,
+   "wall_seconds": 99.30002749431878
+  },
+  {
+   "job": "b13coord",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 128,
+   "training_snapshots": 5424,
+   "train_seconds": 4903.109737386927,
+   "case": "devC_ridge",
+   "worst_evolved": 0.029974604249970616,
+   "wall_seconds": 99.30346119171008
+  },
+  {
+   "job": "b13coord",
+   "method": "CROM-style coordinate network",
+   "kind": "coord",
+   "size": 128,
+   "training_snapshots": 5424,
+   "train_seconds": 4903.109737386927,
+   "case": "devD_two_pulses",
+   "worst_evolved": 0.05246138202357122,
+   "wall_seconds": 99.30681020393968
+  }
+ ],
+ "stacked_overlapping_tree": [
+  {
+   "job": "b13ours",
+   "case": "devB_pulse",
+   "tol": 0.3,
+   "worst_evolved": 0.07277043040304196,
+   "mean_unknowns": 768.18,
+   "wall_seconds": 10.005465175956488
+  },
+  {
+   "job": "b13ours",
+   "case": "devB_pulse",
+   "tol": 0.15,
+   "worst_evolved": 0.04346988822509208,
+   "mean_unknowns": 933.66,
+   "wall_seconds": 7.573441074229777
+  },
+  {
+   "job": "b13ours",
+   "case": "devB_pulse",
+   "tol": 0.08,
+   "worst_evolved": 0.040768898369198316,
+   "mean_unknowns": 1378.44,
+   "wall_seconds": 7.930330377072096
+  },
+  {
+   "job": "b13ours",
+   "case": "devB_pulse",
+   "tol": 0.04,
+   "worst_evolved": 0.01253180609337545,
+   "mean_unknowns": 2036.58,
+   "wall_seconds": 12.896130549255759
+  },
+  {
+   "job": "b13ours",
+   "case": "devB_pulse",
+   "tol": 0.02,
+   "worst_evolved": 0.011124156992239058,
+   "mean_unknowns": 2706.48,
+   "wall_seconds": 14.45777769992128
+  },
+  {
+   "job": "b13ours",
+   "case": "devB_pulse",
+   "tol": 0.01,
+   "worst_evolved": 0.004447855911142687,
+   "mean_unknowns": 4170.6,
+   "wall_seconds": 16.62487776670605
+  },
+  {
+   "job": "b13ours",
+   "case": "devB_pulse",
+   "tol": 0.3,
+   "worst_evolved": 0.07291863988855717,
+   "mean_unknowns": 761.88,
+   "wall_seconds": 5.308726354967803
+  },
+  {
+   "job": "b13ours",
+   "case": "devB_pulse",
+   "tol": 0.08,
+   "worst_evolved": 0.04138821604764356,
+   "mean_unknowns": 1341.48,
+   "wall_seconds": 5.105932673905045
+  },
+  {
+   "job": "b13ours",
+   "case": "devB_pulse",
+   "tol": 0.02,
+   "worst_evolved": 0.011142457632449249,
+   "mean_unknowns": 2690.52,
+   "wall_seconds": 11.412169473711401
+  },
+  {
+   "job": "b13ours",
+   "case": "devC_ridge",
+   "tol": 0.3,
+   "worst_evolved": 0.09513521424426666,
+   "mean_unknowns": 1995.42,
+   "wall_seconds": 12.973119696136564
+  },
+  {
+   "job": "b13ours",
+   "case": "devC_ridge",
+   "tol": 0.15,
+   "worst_evolved": 0.0810902501327333,
+   "mean_unknowns": 2829.54,
+   "wall_seconds": 16.605910756625235
+  },
+  {
+   "job": "b13ours",
+   "case": "devC_ridge",
+   "tol": 0.08,
+   "worst_evolved": 0.04151914662539231,
+   "mean_unknowns": 3958.5,
+   "wall_seconds": 22.653322044294327
+  },
+  {
+   "job": "b13ours",
+   "case": "devC_ridge",
+   "tol": 0.04,
+   "worst_evolved": 0.031794596285644586,
+   "mean_unknowns": 5229.0,
+   "wall_seconds": 24.819878708105534
+  },
+  {
+   "job": "b13ours",
+   "case": "devC_ridge",
+   "tol": 0.02,
+   "worst_evolved": 0.011457008899418081,
+   "mean_unknowns": 7370.58,
+   "wall_seconds": 35.41147382929921
+  },
+  {
+   "job": "b13ours",
+   "case": "devC_ridge",
+   "tol": 0.01,
+   "worst_evolved": 0.009575971888192718,
+   "mean_unknowns": 9513.0,
+   "wall_seconds": 44.92902142833918
+  },
+  {
+   "job": "b13ours",
+   "case": "devC_ridge",
+   "tol": 0.3,
+   "worst_evolved": 0.0982065076718334,
+   "mean_unknowns": 2005.08,
+   "wall_seconds": 8.772001881152391
+  },
+  {
+   "job": "b13ours",
+   "case": "devC_ridge",
+   "tol": 0.08,
+   "worst_evolved": 0.051771361787060856,
+   "mean_unknowns": 3863.16,
+   "wall_seconds": 22.24043071316555
+  },
+  {
+   "job": "b13ours",
+   "case": "devC_ridge",
+   "tol": 0.02,
+   "worst_evolved": 0.014449161480714625,
+   "mean_unknowns": 7360.08,
+   "wall_seconds": 37.22290855599567
+  },
+  {
+   "job": "b13ours",
+   "case": "devD_two_pulses",
+   "tol": 0.3,
+   "worst_evolved": 0.06495552739761169,
+   "mean_unknowns": 1046.22,
+   "wall_seconds": 10.104289690963924
+  },
+  {
+   "job": "b13ours",
+   "case": "devD_two_pulses",
+   "tol": 0.15,
+   "worst_evolved": 0.05624777908897239,
+   "mean_unknowns": 1435.56,
+   "wall_seconds": 9.437385671772063
+  },
+  {
+   "job": "b13ours",
+   "case": "devD_two_pulses",
+   "tol": 0.08,
+   "worst_evolved": 0.03638446591595654,
+   "mean_unknowns": 2232.3,
+   "wall_seconds": 11.592308485414833
+  },
+  {
+   "job": "b13ours",
+   "case": "devD_two_pulses",
+   "tol": 0.04,
+   "worst_evolved": 0.017299485207152333,
+   "mean_unknowns": 3248.28,
+   "wall_seconds": 14.001941887661815
+  },
+  {
+   "job": "b13ours",
+   "case": "devD_two_pulses",
+   "tol": 0.02,
+   "worst_evolved": 0.011111045703200133,
+   "mean_unknowns": 4085.76,
+   "wall_seconds": 17.91150807728991
+  },
+  {
+   "job": "b13ours",
+   "case": "devD_two_pulses",
+   "tol": 0.01,
+   "worst_evolved": 0.004682787140800199,
+   "mean_unknowns": 5821.62,
+   "wall_seconds": 23.996697750873864
+  },
+  {
+   "job": "b13ours",
+   "case": "devD_two_pulses",
+   "tol": 0.3,
+   "worst_evolved": 0.06552379483852487,
+   "mean_unknowns": 1047.48,
+   "wall_seconds": 5.644892191980034
+  },
+  {
+   "job": "b13ours",
+   "case": "devD_two_pulses",
+   "tol": 0.08,
+   "worst_evolved": 0.03620956458232384,
+   "mean_unknowns": 2247.0,
+   "wall_seconds": 9.80048658279702
+  },
+  {
+   "job": "b13ours",
+   "case": "devD_two_pulses",
+   "tol": 0.02,
+   "worst_evolved": 0.011377201138917171,
+   "mean_unknowns": 3963.96,
+   "wall_seconds": 16.70366249559447
+  },
+  {
+   "job": "b13ours",
+   "case": "devA_smooth",
+   "tol": 0.3,
+   "worst_evolved": 0.01785571745776105,
+   "mean_unknowns": 217.56,
+   "wall_seconds": 5.021976087708026
+  },
+  {
+   "job": "b13ours",
+   "case": "devA_smooth",
+   "tol": 0.15,
+   "worst_evolved": 0.009631455618051683,
+   "mean_unknowns": 398.58,
+   "wall_seconds": 5.196979834232479
+  },
+  {
+   "job": "b13ours",
+   "case": "devA_smooth",
+   "tol": 0.08,
+   "worst_evolved": 0.005244236397864291,
+   "mean_unknowns": 497.7,
+   "wall_seconds": 5.0724429548718035
+  },
+  {
+   "job": "b13ours",
+   "case": "devA_smooth",
+   "tol": 0.04,
+   "worst_evolved": 0.004321499466164976,
+   "mean_unknowns": 630.0,
+   "wall_seconds": 4.91946322703734
+  },
+  {
+   "job": "b13ours",
+   "case": "devA_smooth",
+   "tol": 0.02,
+   "worst_evolved": 0.0021633429164469777,
+   "mean_unknowns": 950.88,
+   "wall_seconds": 5.232597093097866
+  },
+  {
+   "job": "b13ours",
+   "case": "devA_smooth",
+   "tol": 0.01,
+   "worst_evolved": 0.0012160454675712528,
+   "mean_unknowns": 1275.54,
+   "wall_seconds": 6.223223346285522
+  },
+  {
+   "job": "b13ours",
+   "case": "devA_smooth",
+   "tol": 0.3,
+   "worst_evolved": 0.01786875222860617,
+   "mean_unknowns": 222.6,
+   "wall_seconds": 2.181512271054089
+  },
+  {
+   "job": "b13ours",
+   "case": "devA_smooth",
+   "tol": 0.08,
+   "worst_evolved": 0.005269676572813065,
+   "mean_unknowns": 506.52,
+   "wall_seconds": 2.2756512882187963
+  },
+  {
+   "job": "b13ours",
+   "case": "devA_smooth",
+   "tol": 0.02,
+   "worst_evolved": 0.0021678484989987746,
+   "mean_unknowns": 956.76,
+   "wall_seconds": 3.4693515743128955
+  },
+  {
+   "job": "b12a100",
+   "case": "devB_pulse",
+   "tol": 0.01,
+   "worst_evolved": 0.004447855854745018,
+   "mean_unknowns": 4170.6,
+   "wall_seconds": 16.588928223587573
+  },
+  {
+   "job": "b12a100",
+   "case": "devB_pulse",
+   "tol": 0.005,
+   "worst_evolved": 0.0030462104198222336,
+   "mean_unknowns": 5476.38,
+   "wall_seconds": 18.62349321320653
+  },
+  {
+   "job": "b12a100",
+   "case": "devB_pulse",
+   "tol": 0.0025,
+   "worst_evolved": 0.0025300470013767686,
+   "mean_unknowns": 7297.5,
+   "wall_seconds": 33.408244480378926
+  },
+  {
+   "job": "b12a100",
+   "case": "devB_pulse",
+   "tol": 0.0012,
+   "worst_evolved": 0.0012080688894618513,
+   "mean_unknowns": 10539.27,
+   "wall_seconds": 57.63493325654417
+  },
+  {
+   "job": "b12a100",
+   "case": "devC_ridge",
+   "tol": 0.01,
+   "worst_evolved": 0.009575971887398711,
+   "mean_unknowns": 9513.0,
+   "wall_seconds": 44.97209659777582
+  },
+  {
+   "job": "b12a100",
+   "case": "devC_ridge",
+   "tol": 0.005,
+   "worst_evolved": 0.008882385044872505,
+   "mean_unknowns": 13222.86,
+   "wall_seconds": 84.26737979985774
+  },
+  {
+   "job": "b12a100",
+   "case": "devC_ridge",
+   "tol": 0.0025,
+   "worst_evolved": 0.005553243594477175,
+   "mean_unknowns": 19541.34,
+   "wall_seconds": 149.29731565807015
+  },
+  {
+   "job": "b12a100",
+   "case": "devC_ridge",
+   "tol": 0.0012,
+   "worst_evolved": 0.026233477741502014,
+   "mean_unknowns": 22739.22,
+   "wall_seconds": 113.68335529323667
+  },
+  {
+   "job": "b12a100",
+   "case": "devD_two_pulses",
+   "tol": 0.01,
+   "worst_evolved": 0.00468278712261001,
+   "mean_unknowns": 5821.62,
+   "wall_seconds": 24.047031513415277
+  },
+  {
+   "job": "b12a100",
+   "case": "devD_two_pulses",
+   "tol": 0.005,
+   "worst_evolved": 0.002867001588027137,
+   "mean_unknowns": 7713.3,
+   "wall_seconds": 28.605214993469417
+  },
+  {
+   "job": "b12a100",
+   "case": "devD_two_pulses",
+   "tol": 0.0025,
+   "worst_evolved": 0.0023754062432133336,
+   "mean_unknowns": 10813.95,
+   "wall_seconds": 58.82462186925113
+  },
+  {
+   "job": "b12a100",
+   "case": "devD_two_pulses",
+   "tol": 0.0012,
+   "worst_evolved": 0.0012618205171511562,
+   "mean_unknowns": 15747.9,
+   "wall_seconds": 92.72509806137532
+  },
+  {
+   "job": "b12final",
+   "case": "devB_pulse",
+   "tol": 0.02,
+   "worst_evolved": 0.011124156999689423,
+   "mean_unknowns": 2706.48,
+   "wall_seconds": 17.83158707804978
+  },
+  {
+   "job": "b12final",
+   "case": "devB_pulse",
+   "tol": 0.01,
+   "worst_evolved": 0.004447855897358512,
+   "mean_unknowns": 4170.6,
+   "wall_seconds": 23.422346249222755
+  },
+  {
+   "job": "b12final",
+   "case": "devB_pulse",
+   "tol": 0.005,
+   "worst_evolved": 0.003046210445331917,
+   "mean_unknowns": 5476.38,
+   "wall_seconds": 30.420027742162347
+  },
+  {
+   "job": "b12final",
+   "case": "devB_pulse",
+   "tol": 0.0025,
+   "worst_evolved": 0.002530046963914819,
+   "mean_unknowns": 7297.5,
+   "wall_seconds": 61.39507640898228
+  },
+  {
+   "job": "b12final",
+   "case": "devD_two_pulses",
+   "tol": 0.02,
+   "worst_evolved": 0.01111104574576439,
+   "mean_unknowns": 4085.76,
+   "wall_seconds": 27.36992652527988
+  },
+  {
+   "job": "b12final",
+   "case": "devD_two_pulses",
+   "tol": 0.01,
+   "worst_evolved": 0.004682787144603599,
+   "mean_unknowns": 5821.62,
+   "wall_seconds": 41.03001170605421
+  },
+  {
+   "job": "b12final",
+   "case": "devD_two_pulses",
+   "tol": 0.005,
+   "worst_evolved": 0.002867001624197866,
+   "mean_unknowns": 7713.3,
+   "wall_seconds": 56.917826475575566
+  },
+  {
+   "job": "b12final",
+   "case": "devD_two_pulses",
+   "tol": 0.0025,
+   "worst_evolved": 0.0023754062533020803,
+   "mean_unknowns": 10578.54,
+   "wall_seconds": 123.66227065771818
+  },
+  {
+   "job": "b12final",
+   "case": "devC_ridge",
+   "tol": 0.02,
+   "worst_evolved": 0.011457008863572208,
+   "mean_unknowns": 7370.58,
+   "wall_seconds": 73.44557177275419
+  },
+  {
+   "job": "b12final",
+   "case": "devC_ridge",
+   "tol": 0.01,
+   "worst_evolved": 0.00957597187593826,
+   "mean_unknowns": 9513.0,
+   "wall_seconds": 107.40774908289313
+  },
+  {
+   "job": "b12final",
+   "case": "devC_ridge",
+   "tol": 0.005,
+   "worst_evolved": 0.008452340639538328,
+   "mean_unknowns": 12348.42,
+   "wall_seconds": 189.3103541173041
+  },
+  {
+   "job": "b12final",
+   "case": "devC_ridge",
+   "tol": 0.0025,
+   "worst_evolved": 0.026838491196995527,
+   "mean_unknowns": 13510.77,
+   "wall_seconds": 120.75465403869748
+  },
+  {
+   "job": "b12final",
+   "case": "devA_smooth",
+   "tol": 0.02,
+   "worst_evolved": 0.002163342907612839,
+   "mean_unknowns": 950.88,
+   "wall_seconds": 4.931639773771167
+  },
+  {
+   "job": "b12final",
+   "case": "devA_smooth",
+   "tol": 0.01,
+   "worst_evolved": 0.0012160454687427853,
+   "mean_unknowns": 1275.54,
+   "wall_seconds": 6.22870903275907
+  },
+  {
+   "job": "b12final",
+   "case": "devA_smooth",
+   "tol": 0.005,
+   "worst_evolved": 0.0008866553492006356,
+   "mean_unknowns": 1731.66,
+   "wall_seconds": 6.719950662925839
+  },
+  {
+   "job": "b12final",
+   "case": "devA_smooth",
+   "tol": 0.0025,
+   "worst_evolved": 0.0005529809038006151,
+   "mean_unknowns": 2333.1,
+   "wall_seconds": 10.645111314952374
+  }
+ ]
+}

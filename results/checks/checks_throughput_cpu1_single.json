@@ -1,0 +1,24 @@
+{
+ "case": "devB_pulse",
+ "rows": [
+  {
+   "level": 3,
+   "leaves": 64,
+   "unknowns": 640,
+   "network_points_per_leaf": 320,
+   "seconds_per_step": 0.7561501817544922,
+   "leaves_per_second": 84.63927080133877,
+   "precision": "single"
+  },
+  {
+   "level": 4,
+   "leaves": 256,
+   "unknowns": 2560,
+   "network_points_per_leaf": 320,
+   "seconds_per_step": 3.030964030767791,
+   "leaves_per_second": 84.46157638338953,
+   "precision": "single"
+  }
+ ],
+ "device": "cpu"
+}

@@ -1,0 +1,42 @@
+{
+ "case": "devB_pulse",
+ "rows": [
+  {
+   "level": 3,
+   "leaves": 64,
+   "unknowns": 640,
+   "network_points_per_leaf": 320,
+   "seconds_per_step": 0.010768042993731797,
+   "leaves_per_second": 5943.512673310754,
+   "precision": "single"
+  },
+  {
+   "level": 4,
+   "leaves": 256,
+   "unknowns": 2560,
+   "network_points_per_leaf": 320,
+   "seconds_per_step": 0.048738085257355124,
+   "leaves_per_second": 5252.565804508431,
+   "precision": "single"
+  },
+  {
+   "level": 5,
+   "leaves": 1024,
+   "unknowns": 10240,
+   "network_points_per_leaf": 320,
+   "seconds_per_step": 0.19461760023841634,
+   "leaves_per_second": 5261.600177710282,
+   "precision": "single"
+  },
+  {
+   "level": 6,
+   "leaves": 4096,
+   "unknowns": 40960,
+   "network_points_per_leaf": 320,
+   "seconds_per_step": 0.77221395727247,
+   "leaves_per_second": 5304.229432044255,
+   "precision": "single"
+  }
+ ],
+ "device": "NVIDIA GB10"
+}

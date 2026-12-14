@@ -1,0 +1,3262 @@
+[
+ {
+  "case": "devA_smooth",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.1,dsplit_max=4",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.1,
+   "dsplit_max": 4
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 35.83923426596448,
+  "kernels_after_cold": {
+   "advance": 1,
+   "sense": 1,
+   "render": 0,
+   "fit": 1
+  },
+  "ok": true,
+  "init_seconds": 0.05072175804525614,
+  "loop_seconds": 1.1064289384521544,
+  "fit_seconds": 0.0,
+  "sense_seconds": 4.814937710762024e-06,
+  "regrid_seconds": 0.0023973623756319284,
+  "steps": 81,
+  "dt_min": 0.0015686786035274507,
+  "dt_max": 0.0031644327394981086,
+  "mean_unknowns": 640.0,
+  "max_unknowns": 640,
+  "mean_leaves": 64.0,
+  "max_leaves": 64,
+  "mean_decoder_leaves": 64.0,
+  "max_decoder_leaves": 64,
+  "smallest_leaf": 0.125,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0
+   },
+   "dec": {
+    "3": 64.0
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0
+   },
+   "dec": {
+    "3": 64
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 0,
+  "decoder_merges": 0,
+  "merge_fits_tried": 0,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 0,
+  "fits": 64,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 1,
+   "sense": 1,
+   "render": 0,
+   "fit": 1
+  },
+  "warm_seconds": 1.1744655021466315,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.0009168212360808351,
+   0.0010575874967216805,
+   0.0011376409406789407,
+   0.0012796164131969462,
+   0.001985899301304724,
+   0.002930301207244022
+  ],
+  "at_outputs": [
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.20000000000000007,
+   0.19999715721563516,
+   0.19998518385983857,
+   0.19996691928010793,
+   0.1999440240044407,
+   0.19991766815260634
+  ],
+  "worst_evolved": 0.002930301207244022
+ },
+ {
+  "case": "devB_pulse",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.1,dsplit_max=4",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.1,
+   "dsplit_max": 4
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 50.60352998203598,
+  "kernels_after_cold": {
+   "advance": 2,
+   "sense": 2,
+   "render": 5,
+   "fit": 3
+  },
+  "ok": true,
+  "init_seconds": 0.12158550205640495,
+  "loop_seconds": 1.348766933195293,
+  "fit_seconds": 0.02564981742762029,
+  "sense_seconds": 7.343711331486702e-06,
+  "regrid_seconds": 0.03455493948422372,
+  "steps": 92,
+  "dt_min": 0.0012237516081824995,
+  "dt_max": 0.003498422534691919,
+  "mean_unknowns": 649.7826086956521,
+  "max_unknowns": 700,
+  "mean_leaves": 64.97826086956522,
+  "max_leaves": 70,
+  "mean_decoder_leaves": 64.97826086956522,
+  "max_decoder_leaves": 70,
+  "smallest_leaf": 0.0625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0
+   },
+   "dec": {
+    "3": 63.67391304347826,
+    "4": 1.3043478260869565
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0
+   },
+   "dec": {
+    "3": 64,
+    "4": 8
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 2,
+  "decoder_merges": 3,
+  "merge_fits_tried": 3,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 4,
+  "fits": 83,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 2,
+   "sense": 2,
+   "render": 5,
+   "fit": 3
+  },
+  "warm_seconds": 1.5403808990959078,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.00500021457857312,
+   0.005719576915612922,
+   0.007227133580283173,
+   0.005875969132074896,
+   0.006187941389172446,
+   0.009319118616636455
+  ],
+  "at_outputs": [
+   {
+    "leaves": 70,
+    "poly": {},
+    "dec": {
+     "3": 62,
+     "4": 8
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.046845835735989654,
+   0.046845214721598166,
+   0.04684268762520255,
+   0.04683991113906791,
+   0.04683365326101052,
+   0.04682651673982385
+  ],
+  "worst_evolved": 0.009319118616636455
+ },
+ {
+  "case": "devC_ridge",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.1,dsplit_max=4",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.1,
+   "dsplit_max": 4
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 31.132123250048608,
+  "kernels_after_cold": {
+   "advance": 3,
+   "sense": 3,
+   "render": 6,
+   "fit": 3
+  },
+  "ok": true,
+  "init_seconds": 0.1074144549202174,
+  "loop_seconds": 3.1331996868830174,
+  "fit_seconds": 0.08931263629347086,
+  "sense_seconds": 1.3633165508508682e-05,
+  "regrid_seconds": 0.04231547028757632,
+  "steps": 182,
+  "dt_min": 8.73095572646726e-05,
+  "dt_max": 0.001836266040626578,
+  "mean_unknowns": 718.2967032967033,
+  "max_unknowns": 790,
+  "mean_leaves": 71.82967032967034,
+  "max_leaves": 79,
+  "mean_decoder_leaves": 71.82967032967034,
+  "max_decoder_leaves": 79,
+  "smallest_leaf": 0.0625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0
+   },
+   "dec": {
+    "3": 61.39010989010989,
+    "4": 10.43956043956044
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0
+   },
+   "dec": {
+    "3": 63,
+    "4": 20
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 2,
+  "decoder_merges": 6,
+  "merge_fits_tried": 15,
+  "merge_fits_skipped": 1,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 6,
+  "fits": 107,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 3,
+   "sense": 3,
+   "render": 6,
+   "fit": 3
+  },
+  "warm_seconds": 3.4083740699570626,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.005590906105361374,
+   0.0070727591455843125,
+   0.007787524979302385,
+   0.009471913662812142,
+   0.009349882480721008,
+   0.01064926358778808
+  ],
+  "at_outputs": [
+   {
+    "leaves": 79,
+    "poly": {},
+    "dec": {
+     "3": 59,
+     "4": 20
+    }
+   },
+   {
+    "leaves": 73,
+    "poly": {},
+    "dec": {
+     "3": 61,
+     "4": 12
+    }
+   },
+   {
+    "leaves": 73,
+    "poly": {},
+    "dec": {
+     "3": 61,
+     "4": 12
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.06304180476649233,
+   0.06304240096001973,
+   0.06303864038945627,
+   0.06303387953016848,
+   0.06302498121252201,
+   0.06302314998478442
+  ],
+  "worst_evolved": 0.01064926358778808
+ },
+ {
+  "case": "devD_two_pulses",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.1,dsplit_max=4",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.1,
+   "dsplit_max": 4
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 1.9259133769664913,
+  "kernels_after_cold": {
+   "advance": 3,
+   "sense": 3,
+   "render": 6,
+   "fit": 3
+  },
+  "ok": true,
+  "init_seconds": 0.0520459208637476,
+  "loop_seconds": 2.047614664537832,
+  "fit_seconds": 0.04439848428592086,
+  "sense_seconds": 9.791692718863487e-06,
+  "regrid_seconds": 0.04549930361099541,
+  "steps": 119,
+  "dt_min": 0.0010387277447123089,
+  "dt_max": 0.002906239063446359,
+  "mean_unknowns": 666.9747899159664,
+  "max_unknowns": 700,
+  "mean_leaves": 66.69747899159664,
+  "max_leaves": 70,
+  "mean_decoder_leaves": 66.69747899159664,
+  "max_decoder_leaves": 70,
+  "smallest_leaf": 0.0625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0
+   },
+   "dec": {
+    "3": 63.10084033613445,
+    "4": 3.596638655462185
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0
+   },
+   "dec": {
+    "3": 64,
+    "4": 8
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 2,
+  "decoder_merges": 0,
+  "merge_fits_tried": 4,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 2,
+  "fits": 76,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 3,
+   "sense": 3,
+   "render": 6,
+   "fit": 3
+  },
+  "warm_seconds": 2.196234878851101,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.004341657159419046,
+   0.005420815263086826,
+   0.007633365862114215,
+   0.008216052627022269,
+   0.00787938126536224,
+   0.008744545950150376
+  ],
+  "at_outputs": [
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 70,
+    "poly": {},
+    "dec": {
+     "3": 62,
+     "4": 8
+    }
+   },
+   {
+    "leaves": 70,
+    "poly": {},
+    "dec": {
+     "3": 62,
+     "4": 8
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.068240309184723,
+   0.06823957256255431,
+   0.06823764334448798,
+   0.06823432213754224,
+   0.06822657085474984,
+   0.06821861059058096
+  ],
+  "worst_evolved": 0.008744545950150376
+ },
+ {
+  "case": "devA_smooth",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.05,dsplit_max=4",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.05,
+   "dsplit_max": 4
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 13.767843283014372,
+  "kernels_after_cold": {
+   "advance": 1,
+   "sense": 1,
+   "render": 0,
+   "fit": 1
+  },
+  "ok": true,
+  "init_seconds": 0.09609121805988252,
+  "loop_seconds": 2.490404238225892,
+  "fit_seconds": 0.0,
+  "sense_seconds": 7.43987038731575e-06,
+  "regrid_seconds": 0.0037465651985257864,
+  "steps": 81,
+  "dt_min": 0.0015686786035274507,
+  "dt_max": 0.0031644327394981086,
+  "mean_unknowns": 640.0,
+  "max_unknowns": 640,
+  "mean_leaves": 64.0,
+  "max_leaves": 64,
+  "mean_decoder_leaves": 64.0,
+  "max_decoder_leaves": 64,
+  "smallest_leaf": 0.125,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0
+   },
+   "dec": {
+    "3": 64.0
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0
+   },
+   "dec": {
+    "3": 64
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 0,
+  "decoder_merges": 0,
+  "merge_fits_tried": 0,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 0,
+  "fits": 64,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 1,
+   "sense": 1,
+   "render": 0,
+   "fit": 1
+  },
+  "warm_seconds": 2.6275488631799817,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.0009168212360808351,
+   0.0010575874967216805,
+   0.0011376409406789407,
+   0.0012796164131969462,
+   0.001985899301304724,
+   0.002930301207244022
+  ],
+  "at_outputs": [
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.20000000000000007,
+   0.19999715721563516,
+   0.19998518385983857,
+   0.19996691928010793,
+   0.1999440240044407,
+   0.19991766815260634
+  ],
+  "worst_evolved": 0.002930301207244022
+ },
+ {
+  "case": "devB_pulse",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.05,dsplit_max=4",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.05,
+   "dsplit_max": 4
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 26.91973798116669,
+  "kernels_after_cold": {
+   "advance": 3,
+   "sense": 2,
+   "render": 5,
+   "fit": 3
+  },
+  "ok": true,
+  "init_seconds": 0.12690731580369174,
+  "loop_seconds": 3.926934116985649,
+  "fit_seconds": 0.08039893070235848,
+  "sense_seconds": 1.0671792551875114e-05,
+  "regrid_seconds": 0.09963640058413148,
+  "steps": 114,
+  "dt_min": 0.0012314637211352786,
+  "dt_max": 0.0032511651295778713,
+  "mean_unknowns": 676.578947368421,
+  "max_unknowns": 730,
+  "mean_leaves": 67.65789473684211,
+  "max_leaves": 73,
+  "mean_decoder_leaves": 67.65789473684211,
+  "max_decoder_leaves": 73,
+  "smallest_leaf": 0.0625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0
+   },
+   "dec": {
+    "3": 62.780701754385966,
+    "4": 4.87719298245614
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0
+   },
+   "dec": {
+    "3": 64,
+    "4": 12
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 4,
+  "decoder_merges": 3,
+  "merge_fits_tried": 3,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 4,
+  "fits": 91,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 3,
+   "sense": 2,
+   "render": 5,
+   "fit": 3
+  },
+  "warm_seconds": 4.22699230001308,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.00500021457857312,
+   0.005719576915612922,
+   0.007227133580283173,
+   0.004992465861011083,
+   0.005709814286777696,
+   0.006811033052177885
+  ],
+  "at_outputs": [
+   {
+    "leaves": 70,
+    "poly": {},
+    "dec": {
+     "3": 62,
+     "4": 8
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 73,
+    "poly": {},
+    "dec": {
+     "3": 61,
+     "4": 12
+    }
+   },
+   {
+    "leaves": 73,
+    "poly": {},
+    "dec": {
+     "3": 61,
+     "4": 12
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.046845835735989654,
+   0.046845214721598166,
+   0.04684268762520255,
+   0.046839177285722386,
+   0.046834002287077875,
+   0.04682973819204858
+  ],
+  "worst_evolved": 0.007227133580283173
+ },
+ {
+  "case": "devC_ridge",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.05,dsplit_max=4",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.05,
+   "dsplit_max": 4
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 9.532515316037461,
+  "kernels_after_cold": {
+   "advance": 3,
+   "sense": 3,
+   "render": 6,
+   "fit": 3
+  },
+  "ok": true,
+  "init_seconds": 0.1479764450341463,
+  "loop_seconds": 7.044949071016163,
+  "fit_seconds": 0.2676002935040742,
+  "sense_seconds": 1.2751668691635132e-05,
+  "regrid_seconds": 0.18823444144800305,
+  "steps": 182,
+  "dt_min": 7.829575196234562e-05,
+  "dt_max": 0.0018402192150710202,
+  "mean_unknowns": 768.9010989010989,
+  "max_unknowns": 790,
+  "mean_leaves": 76.89010989010988,
+  "max_leaves": 79,
+  "mean_decoder_leaves": 76.89010989010988,
+  "max_decoder_leaves": 79,
+  "smallest_leaf": 0.0625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0
+   },
+   "dec": {
+    "3": 59.7032967032967,
+    "4": 17.186813186813186
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0
+   },
+   "dec": {
+    "3": 61,
+    "4": 20
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 8,
+  "decoder_merges": 7,
+  "merge_fits_tried": 16,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 8,
+  "fits": 132,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 3,
+   "sense": 3,
+   "render": 6,
+   "fit": 3
+  },
+  "warm_seconds": 7.610097666969523,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.005590906105361374,
+   0.006826581164029901,
+   0.006176509275688249,
+   0.007262759794969672,
+   0.006417163519184416,
+   0.006862499547819021
+  ],
+  "at_outputs": [
+   {
+    "leaves": 79,
+    "poly": {},
+    "dec": {
+     "3": 59,
+     "4": 20
+    }
+   },
+   {
+    "leaves": 79,
+    "poly": {},
+    "dec": {
+     "3": 59,
+     "4": 20
+    }
+   },
+   {
+    "leaves": 73,
+    "poly": {},
+    "dec": {
+     "3": 61,
+     "4": 12
+    }
+   },
+   {
+    "leaves": 73,
+    "poly": {},
+    "dec": {
+     "3": 61,
+     "4": 12
+    }
+   },
+   {
+    "leaves": 79,
+    "poly": {},
+    "dec": {
+     "3": 59,
+     "4": 20
+    }
+   },
+   {
+    "leaves": 82,
+    "poly": {},
+    "dec": {
+     "3": 58,
+     "4": 24
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.06304180476649233,
+   0.0630413601246921,
+   0.0630326095980248,
+   0.0630292835338403,
+   0.06302456682537823,
+   0.06301963257356694
+  ],
+  "worst_evolved": 0.007262759794969672
+ },
+ {
+  "case": "devD_two_pulses",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.05,dsplit_max=4",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.05,
+   "dsplit_max": 4
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 5.305891833035275,
+  "kernels_after_cold": {
+   "advance": 3,
+   "sense": 3,
+   "render": 6,
+   "fit": 3
+  },
+  "ok": true,
+  "init_seconds": 0.10175806283950806,
+  "loop_seconds": 4.9527392741292715,
+  "fit_seconds": 0.12767749116756022,
+  "sense_seconds": 1.3248063623905182e-05,
+  "regrid_seconds": 0.16622755909338593,
+  "steps": 139,
+  "dt_min": 0.001194177893766163,
+  "dt_max": 0.002664503374252302,
+  "mean_unknowns": 692.8776978417267,
+  "max_unknowns": 790,
+  "mean_leaves": 69.28776978417267,
+  "max_leaves": 79,
+  "mean_decoder_leaves": 69.28776978417267,
+  "max_decoder_leaves": 79,
+  "smallest_leaf": 0.0625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0
+   },
+   "dec": {
+    "3": 62.23741007194245,
+    "4": 7.0503597122302155
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0
+   },
+   "dec": {
+    "3": 64,
+    "4": 20
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 7,
+  "decoder_merges": 1,
+  "merge_fits_tried": 5,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 6,
+  "fits": 97,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 3,
+   "sense": 3,
+   "render": 6,
+   "fit": 3
+  },
+  "warm_seconds": 5.330375668825582,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.004341657159419046,
+   0.005420815263086826,
+   0.007415863853814399,
+   0.007012976073300948,
+   0.006170528375759563,
+   0.005815343116102015
+  ],
+  "at_outputs": [
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 73,
+    "poly": {},
+    "dec": {
+     "3": 61,
+     "4": 12
+    }
+   },
+   {
+    "leaves": 82,
+    "poly": {},
+    "dec": {
+     "3": 58,
+     "4": 24
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.068240309184723,
+   0.06823957256255431,
+   0.06823764334448797,
+   0.06823439061473326,
+   0.06822894401042644,
+   0.06822310123725102
+  ],
+  "worst_evolved": 0.007415863853814399
+ },
+ {
+  "case": "devA_smooth",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.05,dsplit_max=5",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.05,
+   "dsplit_max": 5
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 13.647100123111159,
+  "kernels_after_cold": {
+   "advance": 1,
+   "sense": 1,
+   "render": 0,
+   "fit": 1
+  },
+  "ok": true,
+  "init_seconds": 0.09570305095985532,
+  "loop_seconds": 2.5480901510454714,
+  "fit_seconds": 0.0,
+  "sense_seconds": 7.96816311776638e-06,
+  "regrid_seconds": 0.0037219414953142405,
+  "steps": 81,
+  "dt_min": 0.0015686786035274507,
+  "dt_max": 0.0031644327394981086,
+  "mean_unknowns": 640.0,
+  "max_unknowns": 640,
+  "mean_leaves": 64.0,
+  "max_leaves": 64,
+  "mean_decoder_leaves": 64.0,
+  "max_decoder_leaves": 64,
+  "smallest_leaf": 0.125,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0
+   },
+   "dec": {
+    "3": 64.0
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0
+   },
+   "dec": {
+    "3": 64
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 0,
+  "decoder_merges": 0,
+  "merge_fits_tried": 0,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 0,
+  "fits": 64,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 1,
+   "sense": 1,
+   "render": 0,
+   "fit": 1
+  },
+  "warm_seconds": 2.681783184874803,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.0009168212360808351,
+   0.0010575874967216805,
+   0.0011376409406789407,
+   0.0012796164131969462,
+   0.001985899301304724,
+   0.002930301207244022
+  ],
+  "at_outputs": [
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.20000000000000007,
+   0.19999715721563516,
+   0.19998518385983857,
+   0.19996691928010793,
+   0.1999440240044407,
+   0.19991766815260634
+  ],
+  "worst_evolved": 0.002930301207244022
+ },
+ {
+  "case": "devB_pulse",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.05,dsplit_max=5",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.05,
+   "dsplit_max": 5
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 27.03528211498633,
+  "kernels_after_cold": {
+   "advance": 3,
+   "sense": 2,
+   "render": 5,
+   "fit": 3
+  },
+  "ok": true,
+  "init_seconds": 0.1246653120033443,
+  "loop_seconds": 3.937331307446584,
+  "fit_seconds": 0.08086897898465395,
+  "sense_seconds": 1.1775875464081764e-05,
+  "regrid_seconds": 0.09414034965448081,
+  "steps": 114,
+  "dt_min": 0.0012314637211352786,
+  "dt_max": 0.0032511651295778713,
+  "mean_unknowns": 676.578947368421,
+  "max_unknowns": 730,
+  "mean_leaves": 67.65789473684211,
+  "max_leaves": 73,
+  "mean_decoder_leaves": 67.65789473684211,
+  "max_decoder_leaves": 73,
+  "smallest_leaf": 0.0625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0
+   },
+   "dec": {
+    "3": 62.780701754385966,
+    "4": 4.87719298245614
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0
+   },
+   "dec": {
+    "3": 64,
+    "4": 12
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 4,
+  "decoder_merges": 3,
+  "merge_fits_tried": 3,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 4,
+  "fits": 91,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 3,
+   "sense": 2,
+   "render": 5,
+   "fit": 3
+  },
+  "warm_seconds": 4.237591921119019,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.00500021457857312,
+   0.005719576915612922,
+   0.007227133580283173,
+   0.004992465861011083,
+   0.005709814286777696,
+   0.006811033052177885
+  ],
+  "at_outputs": [
+   {
+    "leaves": 70,
+    "poly": {},
+    "dec": {
+     "3": 62,
+     "4": 8
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 73,
+    "poly": {},
+    "dec": {
+     "3": 61,
+     "4": 12
+    }
+   },
+   {
+    "leaves": 73,
+    "poly": {},
+    "dec": {
+     "3": 61,
+     "4": 12
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.046845835735989654,
+   0.046845214721598166,
+   0.04684268762520255,
+   0.046839177285722386,
+   0.046834002287077875,
+   0.04682973819204858
+  ],
+  "worst_evolved": 0.007227133580283173
+ },
+ {
+  "case": "devC_ridge",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.05,dsplit_max=5",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.05,
+   "dsplit_max": 5
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 9.547909143846482,
+  "kernels_after_cold": {
+   "advance": 3,
+   "sense": 3,
+   "render": 6,
+   "fit": 3
+  },
+  "ok": true,
+  "init_seconds": 0.14376546908169985,
+  "loop_seconds": 7.06911995401606,
+  "fit_seconds": 0.2736667124554515,
+  "sense_seconds": 1.366366632282734e-05,
+  "regrid_seconds": 0.1871181190945208,
+  "steps": 182,
+  "dt_min": 7.829575196234562e-05,
+  "dt_max": 0.0018402192150710202,
+  "mean_unknowns": 768.9010989010989,
+  "max_unknowns": 790,
+  "mean_leaves": 76.89010989010988,
+  "max_leaves": 79,
+  "mean_decoder_leaves": 76.89010989010988,
+  "max_decoder_leaves": 79,
+  "smallest_leaf": 0.0625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0
+   },
+   "dec": {
+    "3": 59.7032967032967,
+    "4": 17.186813186813186
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0
+   },
+   "dec": {
+    "3": 61,
+    "4": 20
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 8,
+  "decoder_merges": 7,
+  "merge_fits_tried": 16,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 8,
+  "fits": 132,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 3,
+   "sense": 3,
+   "render": 6,
+   "fit": 3
+  },
+  "warm_seconds": 7.630872339941561,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.005590906105361374,
+   0.006826581164029901,
+   0.006176509275688249,
+   0.007262759794969672,
+   0.006417163519184416,
+   0.006862499547819021
+  ],
+  "at_outputs": [
+   {
+    "leaves": 79,
+    "poly": {},
+    "dec": {
+     "3": 59,
+     "4": 20
+    }
+   },
+   {
+    "leaves": 79,
+    "poly": {},
+    "dec": {
+     "3": 59,
+     "4": 20
+    }
+   },
+   {
+    "leaves": 73,
+    "poly": {},
+    "dec": {
+     "3": 61,
+     "4": 12
+    }
+   },
+   {
+    "leaves": 73,
+    "poly": {},
+    "dec": {
+     "3": 61,
+     "4": 12
+    }
+   },
+   {
+    "leaves": 79,
+    "poly": {},
+    "dec": {
+     "3": 59,
+     "4": 20
+    }
+   },
+   {
+    "leaves": 82,
+    "poly": {},
+    "dec": {
+     "3": 58,
+     "4": 24
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.06304180476649233,
+   0.0630413601246921,
+   0.0630326095980248,
+   0.0630292835338403,
+   0.06302456682537823,
+   0.06301963257356694
+  ],
+  "worst_evolved": 0.007262759794969672
+ },
+ {
+  "case": "devD_two_pulses",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.05,dsplit_max=5",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.05,
+   "dsplit_max": 5
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 5.308570082066581,
+  "kernels_after_cold": {
+   "advance": 3,
+   "sense": 3,
+   "render": 6,
+   "fit": 3
+  },
+  "ok": true,
+  "init_seconds": 0.1051355330273509,
+  "loop_seconds": 4.935629585525021,
+  "fit_seconds": 0.12347802193835378,
+  "sense_seconds": 1.1232215911149979e-05,
+  "regrid_seconds": 0.159486343851313,
+  "steps": 139,
+  "dt_min": 0.001194177893766163,
+  "dt_max": 0.002664503374252302,
+  "mean_unknowns": 692.8776978417267,
+  "max_unknowns": 790,
+  "mean_leaves": 69.28776978417267,
+  "max_leaves": 79,
+  "mean_decoder_leaves": 69.28776978417267,
+  "max_decoder_leaves": 79,
+  "smallest_leaf": 0.0625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0
+   },
+   "dec": {
+    "3": 62.23741007194245,
+    "4": 7.0503597122302155
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0
+   },
+   "dec": {
+    "3": 64,
+    "4": 20
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 7,
+  "decoder_merges": 1,
+  "merge_fits_tried": 5,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 6,
+  "fits": 97,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 3,
+   "sense": 3,
+   "render": 6,
+   "fit": 3
+  },
+  "warm_seconds": 5.3010130799375474,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.004341657159419046,
+   0.005420815263086826,
+   0.007415863853814399,
+   0.007012976073300948,
+   0.006170528375759563,
+   0.005815343116102015
+  ],
+  "at_outputs": [
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 73,
+    "poly": {},
+    "dec": {
+     "3": 61,
+     "4": 12
+    }
+   },
+   {
+    "leaves": 82,
+    "poly": {},
+    "dec": {
+     "3": 58,
+     "4": 24
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.068240309184723,
+   0.06823957256255431,
+   0.06823764334448797,
+   0.06823439061473326,
+   0.06822894401042644,
+   0.06822310123725102
+  ],
+  "worst_evolved": 0.007415863853814399
+ },
+ {
+  "case": "devA_smooth",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.02,dsplit_max=5",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.02,
+   "dsplit_max": 5
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 27.659457413014024,
+  "kernels_after_cold": {
+   "advance": 2,
+   "sense": 1,
+   "render": 4,
+   "fit": 3
+  },
+  "ok": true,
+  "init_seconds": 0.09940015408210456,
+  "loop_seconds": 2.8749924758449197,
+  "fit_seconds": 0.037670614663511515,
+  "sense_seconds": 6.799586117267609e-06,
+  "regrid_seconds": 0.05597507394850254,
+  "steps": 90,
+  "dt_min": 0.0014025022272850657,
+  "dt_max": 0.003163056199559416,
+  "mean_unknowns": 645.6666666666666,
+  "max_unknowns": 670,
+  "mean_leaves": 64.56666666666666,
+  "max_leaves": 67,
+  "mean_decoder_leaves": 64.56666666666666,
+  "max_decoder_leaves": 67,
+  "smallest_leaf": 0.0625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0
+   },
+   "dec": {
+    "3": 63.81111111111111,
+    "4": 0.7555555555555555
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0
+   },
+   "dec": {
+    "3": 64,
+    "4": 4
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 2,
+  "decoder_merges": 1,
+  "merge_fits_tried": 1,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 3,
+  "fits": 73,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 2,
+   "sense": 1,
+   "render": 4,
+   "fit": 3
+  },
+  "warm_seconds": 3.096316321985796,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.0009168212360808351,
+   0.0010575874967216805,
+   0.0011376409406789407,
+   0.0012796164131969462,
+   0.0019001035221183648,
+   0.0028932051447570096
+  ],
+  "at_outputs": [
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.20000000000000007,
+   0.19999715721563516,
+   0.19998518385983857,
+   0.19996691928010793,
+   0.19994407175415144,
+   0.1999177175950983
+  ],
+  "worst_evolved": 0.0028932051447570096
+ },
+ {
+  "case": "devB_pulse",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.02,dsplit_max=5",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.02,
+   "dsplit_max": 5
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 104.05274408799596,
+  "kernels_after_cold": {
+   "advance": 6,
+   "sense": 2,
+   "render": 7,
+   "fit": 5
+  },
+  "ok": true,
+  "init_seconds": 0.07146840705536306,
+  "loop_seconds": 4.884876306634396,
+  "fit_seconds": 0.45352638722397387,
+  "sense_seconds": 1.9055558368563652e-05,
+  "regrid_seconds": 0.17526398273184896,
+  "steps": 252,
+  "dt_min": 0.0005321188444048636,
+  "dt_max": 0.0015432936936642955,
+  "mean_unknowns": 784.8809523809524,
+  "max_unknowns": 910,
+  "mean_leaves": 78.48809523809524,
+  "max_leaves": 91,
+  "mean_decoder_leaves": 78.48809523809524,
+  "max_decoder_leaves": 91,
+  "smallest_leaf": 0.03125,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0
+   },
+   "dec": {
+    "3": 60.51587301587302,
+    "4": 12.591269841269842,
+    "5": 5.380952380952381
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "dec": {
+    "3": 63,
+    "4": 26,
+    "5": 16
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 6,
+  "decoder_merges": 8,
+  "merge_fits_tried": 73,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 9,
+  "fits": 193,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 6,
+   "sense": 2,
+   "render": 7,
+   "fit": 5
+  },
+  "warm_seconds": 5.545069565996528,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.00500021457857312,
+   0.0050570753715757435,
+   0.0051824419528737585,
+   0.004409544669491147,
+   0.004013523500327616,
+   0.0036760344164228254
+  ],
+  "at_outputs": [
+   {
+    "leaves": 70,
+    "poly": {},
+    "dec": {
+     "3": 62,
+     "4": 8
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 79,
+    "poly": {},
+    "dec": {
+     "3": 60,
+     "4": 15,
+     "5": 4
+    }
+   },
+   {
+    "leaves": 79,
+    "poly": {},
+    "dec": {
+     "3": 60,
+     "4": 15,
+     "5": 4
+    }
+   },
+   {
+    "leaves": 85,
+    "poly": {},
+    "dec": {
+     "3": 60,
+     "4": 13,
+     "5": 12
+    }
+   },
+   {
+    "leaves": 82,
+    "poly": {},
+    "dec": {
+     "3": 60,
+     "4": 14,
+     "5": 8
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.046845835735989654,
+   0.04684505402794962,
+   0.04684269790746951,
+   0.046839220574669826,
+   0.04683484042261415,
+   0.04682968870633016
+  ],
+  "worst_evolved": 0.0051824419528737585
+ },
+ {
+  "case": "devC_ridge",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.02,dsplit_max=5",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.02,
+   "dsplit_max": 5
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 122.50502853794023,
+  "kernels_after_cold": {
+   "advance": 11,
+   "sense": 3,
+   "render": 7,
+   "fit": 5
+  },
+  "ok": true,
+  "init_seconds": 0.07676859409548342,
+  "loop_seconds": 8.038693508598953,
+  "fit_seconds": 1.4623196453321725,
+  "sense_seconds": 2.6623252779245377e-05,
+  "regrid_seconds": 0.5030584486667067,
+  "steps": 339,
+  "dt_min": 0.0004074172275358237,
+  "dt_max": 0.0010615846902088863,
+  "mean_unknowns": 1063.4513274336284,
+  "max_unknowns": 1270,
+  "mean_leaves": 106.34513274336283,
+  "max_leaves": 127,
+  "mean_decoder_leaves": 106.34513274336283,
+  "max_decoder_leaves": 127,
+  "smallest_leaf": 0.03125,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0
+   },
+   "dec": {
+    "3": 54.908554572271385,
+    "4": 31.342182890855458,
+    "5": 20.09439528023599
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "dec": {
+    "3": 59,
+    "4": 44,
+    "5": 32
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 22,
+  "decoder_merges": 25,
+  "merge_fits_tried": 215,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 30,
+  "fits": 435,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 11,
+   "sense": 3,
+   "render": 7,
+   "fit": 5
+  },
+  "warm_seconds": 9.866844713222235,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.005590906105361374,
+   0.0053016008655594775,
+   0.003988527512054451,
+   0.003723431485538068,
+   0.003929500450011805,
+   0.004054068080560299
+  ],
+  "at_outputs": [
+   {
+    "leaves": 79,
+    "poly": {},
+    "dec": {
+     "3": 59,
+     "4": 20
+    }
+   },
+   {
+    "leaves": 97,
+    "poly": {},
+    "dec": {
+     "3": 57,
+     "4": 24,
+     "5": 16
+    }
+   },
+   {
+    "leaves": 118,
+    "poly": {},
+    "dec": {
+     "3": 53,
+     "4": 37,
+     "5": 28
+    }
+   },
+   {
+    "leaves": 121,
+    "poly": {},
+    "dec": {
+     "3": 52,
+     "4": 41,
+     "5": 28
+    }
+   },
+   {
+    "leaves": 112,
+    "poly": {},
+    "dec": {
+     "3": 54,
+     "4": 34,
+     "5": 24
+    }
+   },
+   {
+    "leaves": 106,
+    "poly": {},
+    "dec": {
+     "3": 56,
+     "4": 26,
+     "5": 24
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.06304180476649233,
+   0.06304131937959774,
+   0.06303872170958048,
+   0.06303500424745404,
+   0.06303037845838617,
+   0.06302474659877022
+  ],
+  "worst_evolved": 0.0053016008655594775
+ },
+ {
+  "case": "devD_two_pulses",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.02,dsplit_max=5",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.02,
+   "dsplit_max": 5
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 5.8309835297986865,
+  "kernels_after_cold": {
+   "advance": 11,
+   "sense": 3,
+   "render": 7,
+   "fit": 5
+  },
+  "ok": true,
+  "init_seconds": 0.04860893008299172,
+  "loop_seconds": 4.81377012305893,
+  "fit_seconds": 0.46351320343092084,
+  "sense_seconds": 1.8640654161572456e-05,
+  "regrid_seconds": 0.19914383813738823,
+  "steps": 269,
+  "dt_min": 0.00048617944975884453,
+  "dt_max": 0.002482720735668623,
+  "mean_unknowns": 799.1449814126394,
+  "max_unknowns": 940,
+  "mean_leaves": 79.91449814126393,
+  "max_leaves": 94,
+  "mean_decoder_leaves": 79.91449814126393,
+  "max_decoder_leaves": 94,
+  "smallest_leaf": 0.03125,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0
+   },
+   "dec": {
+    "3": 59.951672862453535,
+    "4": 14.936802973977695,
+    "5": 5.026022304832714
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "dec": {
+    "3": 64,
+    "4": 30,
+    "5": 12
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 8,
+  "decoder_merges": 7,
+  "merge_fits_tried": 50,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 10,
+  "fits": 182,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 11,
+   "sense": 3,
+   "render": 7,
+   "fit": 5
+  },
+  "warm_seconds": 5.4578084100503474,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.004341657159419046,
+   0.004386869557894534,
+   0.005379313876272396,
+   0.0051048411285520914,
+   0.004252049335287286,
+   0.00408144999775015
+  ],
+  "at_outputs": [
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 82,
+    "poly": {},
+    "dec": {
+     "3": 59,
+     "4": 19,
+     "5": 4
+    }
+   },
+   {
+    "leaves": 82,
+    "poly": {},
+    "dec": {
+     "3": 59,
+     "4": 19,
+     "5": 4
+    }
+   },
+   {
+    "leaves": 94,
+    "poly": {},
+    "dec": {
+     "3": 56,
+     "4": 30,
+     "5": 8
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.068240309184723,
+   0.06823931967997222,
+   0.06823689987620873,
+   0.06823366932185145,
+   0.06822886655942001,
+   0.06822345982933804
+  ],
+  "worst_evolved": 0.005379313876272396
+ },
+ {
+  "case": "devA_smooth",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.01,dsplit_max=6",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.01,
+   "dsplit_max": 6
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 30.724304192001,
+  "kernels_after_cold": {
+   "advance": 3,
+   "sense": 1,
+   "render": 4,
+   "fit": 3
+  },
+  "ok": true,
+  "init_seconds": 0.050860174000263214,
+  "loop_seconds": 1.8018017038702965,
+  "fit_seconds": 0.09092851402238011,
+  "sense_seconds": 8.368398994207382e-06,
+  "regrid_seconds": 0.12543519889004529,
+  "steps": 117,
+  "dt_min": 0.00131304998530965,
+  "dt_max": 0.003149093375896738,
+  "mean_unknowns": 682.0512820512821,
+  "max_unknowns": 790,
+  "mean_leaves": 68.2051282051282,
+  "max_leaves": 79,
+  "mean_decoder_leaves": 68.2051282051282,
+  "max_decoder_leaves": 79,
+  "smallest_leaf": 0.0625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0
+   },
+   "dec": {
+    "3": 62.598290598290596,
+    "4": 5.6068376068376065
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0
+   },
+   "dec": {
+    "3": 64,
+    "4": 20
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 8,
+  "decoder_merges": 4,
+  "merge_fits_tried": 5,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 11,
+  "fits": 101,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 3,
+   "sense": 1,
+   "render": 4,
+   "fit": 3
+  },
+  "warm_seconds": 2.049545083194971,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.0009168212360808351,
+   0.0010575874967216805,
+   0.001132259658131657,
+   0.0012342320794959934,
+   0.001770399683888722,
+   0.0018157206280447246
+  ],
+  "at_outputs": [
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 70,
+    "poly": {},
+    "dec": {
+     "3": 62,
+     "4": 8
+    }
+   },
+   {
+    "leaves": 67,
+    "poly": {},
+    "dec": {
+     "3": 63,
+     "4": 4
+    }
+   },
+   {
+    "leaves": 76,
+    "poly": {},
+    "dec": {
+     "3": 60,
+     "4": 16
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.20000000000000007,
+   0.19999715721563516,
+   0.19998518733338333,
+   0.19996692279763295,
+   0.1999440338566218,
+   0.1999177711800155
+  ],
+  "worst_evolved": 0.0018157206280447246
+ },
+ {
+  "case": "devB_pulse",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.01,dsplit_max=6",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.01,
+   "dsplit_max": 6
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 76.2168388669379,
+  "kernels_after_cold": {
+   "advance": 8,
+   "sense": 2,
+   "render": 9,
+   "fit": 6
+  },
+  "ok": true,
+  "init_seconds": 0.06463836180046201,
+  "loop_seconds": 8.941335374955088,
+  "fit_seconds": 2.520744799170643,
+  "sense_seconds": 2.6160618290305138e-05,
+  "regrid_seconds": 0.3367181750945747,
+  "steps": 377,
+  "dt_min": 0.00011796064170208065,
+  "dt_max": 0.0014881552766341398,
+  "mean_unknowns": 1084.2705570291778,
+  "max_unknowns": 1300,
+  "mean_leaves": 108.42705570291777,
+  "max_leaves": 130,
+  "mean_decoder_leaves": 108.42705570291777,
+  "max_decoder_leaves": 130,
+  "smallest_leaf": 0.015625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0
+   },
+   "dec": {
+    "3": 56.143236074270554,
+    "4": 26.180371352785144,
+    "5": 19.281167108753316,
+    "6": 6.822281167108753
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "dec": {
+    "3": 62,
+    "4": 32,
+    "5": 34,
+    "6": 20
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 13,
+  "decoder_merges": 9,
+  "merge_fits_tried": 444,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 15,
+  "fits": 632,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 8,
+   "sense": 2,
+   "render": 9,
+   "fit": 6
+  },
+  "warm_seconds": 11.745961809996516,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.00500021457857312,
+   0.0031651250121879186,
+   0.0023655069378510584,
+   0.003228874000038266,
+   0.0024045555711288595,
+   0.002043165876912522
+  ],
+  "at_outputs": [
+   {
+    "leaves": 70,
+    "poly": {},
+    "dec": {
+     "3": 62,
+     "4": 8
+    }
+   },
+   {
+    "leaves": 79,
+    "poly": {},
+    "dec": {
+     "3": 60,
+     "4": 15,
+     "5": 4
+    }
+   },
+   {
+    "leaves": 97,
+    "poly": {},
+    "dec": {
+     "3": 56,
+     "4": 29,
+     "5": 12
+    }
+   },
+   {
+    "leaves": 79,
+    "poly": {},
+    "dec": {
+     "3": 60,
+     "4": 15,
+     "5": 4
+    }
+   },
+   {
+    "leaves": 127,
+    "poly": {},
+    "dec": {
+     "3": 55,
+     "4": 27,
+     "5": 33,
+     "6": 12
+    }
+   },
+   {
+    "leaves": 130,
+    "poly": {},
+    "dec": {
+     "3": 55,
+     "4": 28,
+     "5": 27,
+     "6": 20
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.046845835735989654,
+   0.04684540621418223,
+   0.04684313121676739,
+   0.04683972112924415,
+   0.046835131685914036,
+   0.04683019772598812
+  ],
+  "worst_evolved": 0.003228874000038266
+ },
+ {
+  "case": "devC_ridge",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.01,dsplit_max=6",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.01,
+   "dsplit_max": 6
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 338.93360453587957,
+  "kernels_after_cold": {
+   "advance": 23,
+   "sense": 3,
+   "render": 10,
+   "fit": 7
+  },
+  "ok": true,
+  "init_seconds": 0.07448942121118307,
+  "loop_seconds": 27.360632149735466,
+  "fit_seconds": 5.273055857978761,
+  "sense_seconds": 4.9712834879755974e-05,
+  "regrid_seconds": 0.8439901720266789,
+  "steps": 639,
+  "dt_min": 0.000237243218890959,
+  "dt_max": 0.0010510973481922933,
+  "mean_unknowns": 1995.586854460094,
+  "max_unknowns": 2590,
+  "mean_leaves": 199.55868544600938,
+  "max_leaves": 259,
+  "mean_decoder_leaves": 199.55868544600938,
+  "max_decoder_leaves": 259,
+  "smallest_leaf": 0.015625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0
+   },
+   "dec": {
+    "3": 50.430359937402194,
+    "4": 38.74491392801252,
+    "5": 46.051643192488264,
+    "6": 64.33176838810641
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "dec": {
+    "3": 59,
+    "4": 44,
+    "5": 61,
+    "6": 112
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 60,
+  "decoder_merges": 27,
+  "merge_fits_tried": 920,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 45,
+  "fits": 1352,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 23,
+   "sense": 3,
+   "render": 10,
+   "fit": 7
+  },
+  "warm_seconds": 33.22691115201451,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.005590906105361374,
+   0.004153320410749196,
+   0.0031520264158195776,
+   0.0028704542366148823,
+   0.0029326380346426204,
+   0.0027525248137430496
+  ],
+  "at_outputs": [
+   {
+    "leaves": 79,
+    "poly": {},
+    "dec": {
+     "3": 59,
+     "4": 20
+    }
+   },
+   {
+    "leaves": 151,
+    "poly": {},
+    "dec": {
+     "3": 50,
+     "4": 44,
+     "5": 45,
+     "6": 12
+    }
+   },
+   {
+    "leaves": 214,
+    "poly": {},
+    "dec": {
+     "3": 50,
+     "4": 39,
+     "5": 49,
+     "6": 76
+    }
+   },
+   {
+    "leaves": 223,
+    "poly": {},
+    "dec": {
+     "3": 49,
+     "4": 43,
+     "5": 47,
+     "6": 84
+    }
+   },
+   {
+    "leaves": 238,
+    "poly": {},
+    "dec": {
+     "3": 49,
+     "4": 40,
+     "5": 57,
+     "6": 92
+    }
+   },
+   {
+    "leaves": 259,
+    "poly": {},
+    "dec": {
+     "3": 49,
+     "4": 38,
+     "5": 60,
+     "6": 112
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.06304180476649233,
+   0.06304173345402475,
+   0.06303973614847647,
+   0.063036068326047,
+   0.06303154754297866,
+   0.06302644465300139
+  ],
+  "worst_evolved": 0.004153320410749196
+ },
+ {
+  "case": "devD_two_pulses",
+  "nu": 0.001,
+  "config": "lmin=3,lmax=6,tol_up=0,tol_dn=-1,tol_merge=3e-3,tol_fit=3e-3,face_mode=interp,pad=fine,init_fit=switch,sw_iters=2,merge_pred=3,cooldown_double=1,tol_split=0.01,dsplit_max=6",
+  "settings": {
+   "lmin": 3,
+   "lmax": 6,
+   "tol_up": 0.0,
+   "tol_dn": -1.0,
+   "tol_merge": 0.003,
+   "tol_fit": 0.003,
+   "face_mode": "interp",
+   "pad": "fine",
+   "init_fit": "switch",
+   "sw_iters": 2,
+   "merge_pred": 3.0,
+   "cooldown_double": 1,
+   "tol_split": 0.01,
+   "dsplit_max": 6
+  },
+  "meta": {
+   "devices": [
+    "cuda:0"
+   ],
+   "jax": "0.10.1",
+   "gpu": "NVIDIA GB10"
+  },
+  "impl": "c",
+  "model": "model_k8.pkl",
+  "status": "ok",
+  "cold_seconds": 61.497489554807544,
+  "kernels_after_cold": {
+   "advance": 27,
+   "sense": 3,
+   "render": 10,
+   "fit": 7
+  },
+  "ok": true,
+  "init_seconds": 0.06383704114705324,
+  "loop_seconds": 14.691116337198764,
+  "fit_seconds": 2.9311208261642605,
+  "sense_seconds": 4.001520574092865e-05,
+  "regrid_seconds": 0.5753496503457427,
+  "steps": 486,
+  "dt_min": 0.00029325460862665115,
+  "dt_max": 0.002482720735668623,
+  "mean_unknowns": 1372.8395061728395,
+  "max_unknowns": 2200,
+  "mean_leaves": 137.28395061728395,
+  "max_leaves": 220,
+  "mean_decoder_leaves": 137.28395061728395,
+  "max_decoder_leaves": 220,
+  "smallest_leaf": 0.015625,
+  "mean_by_level": {
+   "poly": {
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0
+   },
+   "dec": {
+    "3": 51.876543209876544,
+    "4": 39.839506172839506,
+    "5": 30.967078189300413,
+    "6": 14.60082304526749
+   }
+  },
+  "max_by_level": {
+   "poly": {
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "dec": {
+    "3": 64,
+    "4": 55,
+    "5": 77,
+    "6": 44
+   }
+  },
+  "to_decoder": 0,
+  "to_polynomial": 0,
+  "decoder_splits": 26,
+  "decoder_merges": 5,
+  "merge_fits_tried": 603,
+  "merge_fits_skipped": 0,
+  "points_per_decoder_leaf": {
+   "value_gradient_tangent": 320,
+   "laplacian": 256
+  },
+  "tree_changes": 23,
+  "fits": 895,
+  "new_advance_shapes": 0,
+  "kernels": {
+   "advance": 27,
+   "sense": 3,
+   "render": 10,
+   "fit": 7
+  },
+  "warm_seconds": 18.01133365998976,
+  "new_advance_shapes_warm": 0,
+  "errors": [
+   0.004341657159419046,
+   0.0028097282802780447,
+   0.003967487281485646,
+   0.003308240607264126,
+   0.0027612209119049803,
+   0.0022033670123657568
+  ],
+  "at_outputs": [
+   {
+    "leaves": 64,
+    "poly": {},
+    "dec": {
+     "3": 64
+    }
+   },
+   {
+    "leaves": 85,
+    "poly": {},
+    "dec": {
+     "3": 58,
+     "4": 23,
+     "5": 4
+    }
+   },
+   {
+    "leaves": 82,
+    "poly": {},
+    "dec": {
+     "3": 59,
+     "4": 19,
+     "5": 4
+    }
+   },
+   {
+    "leaves": 142,
+    "poly": {},
+    "dec": {
+     "3": 49,
+     "4": 51,
+     "5": 34,
+     "6": 8
+    }
+   },
+   {
+    "leaves": 160,
+    "poly": {},
+    "dec": {
+     "3": 49,
+     "4": 49,
+     "5": 38,
+     "6": 24
+    }
+   },
+   {
+    "leaves": 220,
+    "poly": {},
+    "dec": {
+     "3": 45,
+     "4": 54,
+     "5": 77,
+     "6": 44
+    }
+   }
+  ],
+  "integral_at_outputs": [
+   0.068240309184723,
+   0.06823950188895761,
+   0.06823715129071029,
+   0.06823369829642001,
+   0.06822932960025956,
+   0.06822409760185896
+  ],
+  "worst_evolved": 0.003967487281485646
+ }
+]

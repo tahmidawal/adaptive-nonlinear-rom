@@ -1,0 +1,9 @@
+{
+ "case": "devB_pulse",
+ "level": 3,
+ "tangent_rel_error": 1.6487880645077251e-10,
+ "gradient_rel_error": 3.7495071720230446e-07,
+ "laplacian_rel_error": 3.921905494856083e-07,
+ "zero_field_rate": 0.0,
+ "device": "NVIDIA GB10"
+}
