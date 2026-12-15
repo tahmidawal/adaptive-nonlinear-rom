@@ -551,11 +551,11 @@ A second priority is to assess generalization on cases that were not used to cho
 \paragraph{Conclusion.}
 A regular NM-ROM cannot add resolution where the solution is sharp. Placing one small trained decoder on every
 leaf of an adaptive quadtree gives a reduced-order solver that can: it solves problems with sharp moving features
-to under 1\% error with a few hundred unknowns, where regular NM-ROMs do not reach 1\% at any size we tried.
+to under 1\% error using roughly 700–1,100 unknowns, where the regular NM-ROMs we tested did not reach 1%.
 
 % =====================================================================
 \paragraph{Code availability.}
-The code is in the repository submitted with this report. It contains the decoder and its training, the solver on uniform and adaptive trees, the reference solver, the trained weights, unit tests, the saved results, and one script that reruns the tables and figures; its README gives the commands. The training data (504 reference solutions) is too large for the repository, so training cannot be rerun from it, and the regular-ROM baselines are included as code and stored numbers only.
+The code is available at \url{https://github.com/tahmidawal/adaptive-nonlinear-rom}. The repository includes the solver and training code, trained weights, saved results, and scripts to rerun the solver experiments and verification checks and regenerate the figures. The script prints table values from saved results for comparison with the hand-maintained tables. The global-ROM and Basilisk baseline results are included as saved data but are not rerun by the script. Training cannot be rerun because the 504 training solutions are too large to include.
 
 \paragraph{Individual contributions.}
 \emph{Tahmid Awal:} designed the method; implemented the tree, the decoder, its training and the solver; ran the

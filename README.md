@@ -113,7 +113,7 @@ devC_ridge       worst error 0.73%   unknowns 769   leaves up to 79   steps 182 
 devD_two_pulses  worst error 0.74%   unknowns 693   leaves up to 79   steps 139   ...
 ```
 
-## Reproduce the report
+## Reproduce the solver results and figures
 
 ```bash
 bash scripts/reproduce_report.sh          # about 45 minutes on one GPU; writes results/ and report/figures/
@@ -121,9 +121,7 @@ bash scripts/reproduce_report.sh          # about 45 minutes on one GPU; writes 
 cd report && latexmk -pdf main.tex
 ```
 
-The script runs the adaptive and uniform trees and the checks, rebuilds the figures, and prints the table numbers.
-`report/main.tex` is written by hand; `table_numbers.py` is the check that its tables match the saved results.
-Timings depend on the machine; errors do not.
+The reproduction script reruns the adaptive and uniform solver experiments, verification checks, and figures. report/table_numbers.py prints table values from saved results. The global-ROM and Basilisk baselines are stored but are not rerun. Training data is not included.
 
 ## Tests
 
